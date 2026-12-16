@@ -1,0 +1,79 @@
+{
+  "version": "1.0-it",
+  "total": 100,
+  "note": "Dodici voci. Dai un punteggio onesto a ciascuna: un voto generoso non aiuta nessuno. Quasi tutti i profili al primo giro stanno tra 30 e 49. I pesi sono voluti: il campo nome, la prima riga della bio e i tre post in evidenza valgono più della foto, perché sono quello che uno sconosciuto arrivato da un reel guarda davvero prima di decidere se seguire. Esempi pensati per attività locali.",
+  "items": [
+    {
+      "id": "name_field",
+      "points": 12,
+      "full_marks": "Il campo nome (30 caratteri, la riga in grassetto, non il nome utente) contiene il nome più cosa fai, con le parole che la gente cerca: 'Barberia Rossi | Barbiere Chieti'. È il campo che la ricerca di Instagram indicizza e quasi tutti lo sprecano con il solo nome.",
+      "common_fail": "Solo il nome, o il nome con un'emoji."
+    },
+    {
+      "id": "bio_first_line",
+      "points": 12,
+      "full_marks": "La prima riga dice per chi è e cosa cambia per lui, con le sue parole. Per un'attività locale: cosa fai, dove sei, per chi. Non una qualifica, non una lista di aggettivi, non tre emoji separate da sbarre.",
+      "common_fail": "'Passione | Qualità | Professionalità ✂️'."
+    },
+    {
+      "id": "bio_body",
+      "points": 8,
+      "full_marks": "Il resto dei 150 caratteri porta una prova o un'offerta precisa (orari, zona, 'solo su appuntamento'), e si legge come frasi, non come una lista separata da sbarre.",
+      "common_fail": "Un mucchio di parole chiave, o spazio vuoto."
+    },
+    {
+      "id": "pinned_three",
+      "points": 10,
+      "full_marks": "Tre post fissati in cima alla griglia, con tre lavori diversi: la prova migliore (un prima/dopo, una recensione), la spiegazione più chiara dell'offerta (listino, come prenotare), e la presentazione migliore della persona o dello staff. Non i tre con più visualizzazioni per caso.",
+      "common_fail": "Niente in evidenza, quindi in cima alla griglia c'è l'ultima cosa pubblicata."
+    },
+    {
+      "id": "link",
+      "points": 8,
+      "full_marks": "Una destinazione che corrisponde a quello che la bio ha appena promesso: per un negozio di solito la pagina delle prenotazioni o WhatsApp. Si possono mettere fino a cinque link; più di due è un menù, e un menù converte peggio di una porta.",
+      "common_fail": "Un albero di link con undici opzioni, o nessun link."
+    },
+    {
+      "id": "highlights",
+      "points": 8,
+      "full_marks": "Da quattro a sei storie in evidenza, con il nome delle domande che fa davvero un cliente: Prezzi, Lavori, Come prenotare, Dove siamo, Staff. Copertine coerenti. Niente di più vecchio di un anno in prima fila.",
+      "common_fail": "'Varie', 'Vita', 'Preferiti', o 14 storie in evidenza senza ordine."
+    },
+    {
+      "id": "grid_legibility",
+      "points": 8,
+      "full_marks": "Le prime nove copertine si leggono in miniatura e dicono di cosa parla l'account senza toccare niente. Le copertine dei reel si scelgono apposta, non si lasciano sul primo fotogramma.",
+      "common_fail": "Nove copertine di una faccia a metà parola, senza testo."
+    },
+    {
+      "id": "photo",
+      "points": 6,
+      "full_marks": "Per una persona: il viso riempie circa il 60% di un cerchio che si vede a circa 40 pixel, occhi visibili, foto degli ultimi due anni. Per un negozio: un logo leggibile a quella dimensione, o la facciata riconoscibile.",
+      "common_fail": "Una foto a figura intera, un logo illeggibile in piccolo, o una foto fatta col braccio teso in una stanza buia."
+    },
+    {
+      "id": "handle",
+      "points": 6,
+      "full_marks": "Leggibile, si dice ad alta voce, ed è lo stesso nome usato su Facebook, Google e WhatsApp Business. Niente trattini bassi in fila o numeri al posto delle lettere.",
+      "common_fail": "Un nome utente che nessuno sa scrivere dopo averlo sentito una volta."
+    },
+    {
+      "id": "category_contact",
+      "points": 6,
+      "full_marks": "Account professionale con una categoria che corrisponde all'attività, pulsanti di contatto che funzionano, indirizzo e orari giusti. Un telefono e un'email che qualcuno controlla.",
+      "common_fail": "Account personale, quindi niente statistiche e niente pulsante per contattare."
+    },
+    {
+      "id": "recent_activity",
+      "points": 10,
+      "full_marks": "Ha pubblicato negli ultimi sette giorni e ha risposto ai commenti dell'ultimo post. Un account che ha pubblicato l'ultima volta a marzo sembra un negozio chiuso.",
+      "common_fail": "Un buco di cinque settimane, o un muro di commenti senza risposta."
+    },
+    {
+      "id": "story_presence",
+      "points": 6,
+      "full_marks": "Una storia attiva adesso, o almeno quasi tutti i giorni. È la differenza tra un profilo e una persona, o un negozio aperto.",
+      "common_fail": "Mai il cerchio colorato."
+    }
+  ]
+}

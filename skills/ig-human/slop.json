@@ -1,0 +1,1162 @@
+{
+  "version": "1.0-it",
+  "note": "Lessico usato da humanize.py e detect.py. Le sostituzioni sono in italiano semplice e tengono la frase grammaticale. Le voci con \"scope\": \"sentence\" cancellano la frase intera (dalla parola trovata al punto), più un'eventuale secondaria con \"se\" subito prima; quelle con \"scope\": \"clause\" cancellano dalla parola trovata alla prima virgola, e solo se la virgola c'è. L'ultimo blocco delle frasi è specifico di Instagram. Modificalo pure: è fatto per essere tuo.",
+  "invisible": [
+    {
+      "cp": "U+200B",
+      "name": "ZERO WIDTH SPACE",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200C",
+      "name": "ZERO WIDTH NON-JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200D",
+      "name": "ZERO WIDTH JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+2060",
+      "name": "WORD JOINER",
+      "action": "delete"
+    },
+    {
+      "cp": "U+FEFF",
+      "name": "ZERO WIDTH NO-BREAK SPACE / BOM",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00AD",
+      "name": "SOFT HYPHEN",
+      "action": "delete"
+    },
+    {
+      "cp": "U+180E",
+      "name": "MONGOLIAN VOWEL SEPARATOR",
+      "action": "delete"
+    },
+    {
+      "cp": "U+061C",
+      "name": "ARABIC LETTER MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200E",
+      "name": "LEFT-TO-RIGHT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+200F",
+      "name": "RIGHT-TO-LEFT MARK",
+      "action": "delete"
+    },
+    {
+      "cp": "U+E0000-U+E007F",
+      "name": "TAG CHARACTERS (invisible ASCII smuggling)",
+      "action": "delete"
+    },
+    {
+      "cp": "U+00A0",
+      "name": "NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+202F",
+      "name": "NARROW NO-BREAK SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2009",
+      "name": "THIN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2007",
+      "name": "FIGURE SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2003",
+      "name": "EM SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2002",
+      "name": "EN SPACE",
+      "action": "space"
+    },
+    {
+      "cp": "U+2063",
+      "name": "INVISIBLE SEPARATOR",
+      "action": "delete"
+    }
+  ],
+  "typographic": [
+    {
+      "from": "—",
+      "name": "EM DASH",
+      "to": ", "
+    },
+    {
+      "from": "–",
+      "name": "EN DASH",
+      "to": "-"
+    },
+    {
+      "from": "‘",
+      "name": "LEFT SINGLE QUOTE",
+      "to": "'"
+    },
+    {
+      "from": "’",
+      "name": "RIGHT SINGLE QUOTE",
+      "to": "'"
+    },
+    {
+      "from": "“",
+      "name": "LEFT DOUBLE QUOTE",
+      "to": "\""
+    },
+    {
+      "from": "”",
+      "name": "RIGHT DOUBLE QUOTE",
+      "to": "\""
+    },
+    {
+      "from": "…",
+      "name": "HORIZONTAL ELLIPSIS",
+      "to": "..."
+    },
+    {
+      "from": "′",
+      "name": "PRIME",
+      "to": "'"
+    },
+    {
+      "from": "·",
+      "name": "MIDDLE DOT",
+      "to": "-"
+    },
+    {
+      "from": "•",
+      "name": "BULLET",
+      "to": "-"
+    },
+    {
+      "from": "→",
+      "name": "RIGHTWARDS ARROW",
+      "to": "->"
+    }
+  ],
+  "words": [
+    {
+      "find": "implementare",
+      "replace": "mettere in pratica",
+      "family": "verbi"
+    },
+    {
+      "find": "ottimizzare",
+      "replace": "migliorare",
+      "family": "verbi"
+    },
+    {
+      "find": "ottimizza",
+      "replace": "migliora",
+      "family": "verbi"
+    },
+    {
+      "find": "massimizzare",
+      "replace": "aumentare",
+      "family": "verbi"
+    },
+    {
+      "find": "potenziare",
+      "replace": "migliorare",
+      "family": "verbi"
+    },
+    {
+      "find": "potenzia",
+      "replace": "migliora",
+      "family": "verbi"
+    },
+    {
+      "find": "valorizzare",
+      "replace": "mettere in risalto",
+      "family": "verbi"
+    },
+    {
+      "find": "valorizza",
+      "replace": "mette in risalto",
+      "family": "verbi"
+    },
+    {
+      "find": "esaltare",
+      "replace": "far risaltare",
+      "family": "verbi"
+    },
+    {
+      "find": "esalta",
+      "replace": "fa risaltare",
+      "family": "verbi"
+    },
+    {
+      "find": "rivoluzionare",
+      "replace": "cambiare",
+      "family": "verbi"
+    },
+    {
+      "find": "rivoluziona",
+      "replace": "cambia",
+      "family": "verbi"
+    },
+    {
+      "find": "elevare",
+      "replace": "migliorare",
+      "family": "verbi"
+    },
+    {
+      "find": "eleva",
+      "replace": "migliora",
+      "family": "verbi"
+    },
+    {
+      "find": "immergiti",
+      "replace": "entra",
+      "family": "verbi"
+    },
+    {
+      "find": "immergersi",
+      "replace": "entrare",
+      "family": "verbi"
+    },
+    {
+      "find": "sfruttare al meglio",
+      "replace": "usare bene",
+      "family": "verbi"
+    },
+    {
+      "find": "sfrutta al meglio",
+      "replace": "usa bene",
+      "family": "verbi"
+    },
+    {
+      "find": "sbloccare il tuo potenziale",
+      "replace": "migliorare",
+      "family": "verbi"
+    },
+    {
+      "find": "sblocca il tuo potenziale",
+      "replace": "migliora",
+      "family": "verbi"
+    },
+    {
+      "find": "liberare il potenziale",
+      "replace": "migliorare",
+      "family": "verbi"
+    },
+    {
+      "find": "navigare le sfide",
+      "replace": "affrontare i problemi",
+      "family": "verbi"
+    },
+    {
+      "find": "intraprendere un percorso",
+      "replace": "iniziare",
+      "family": "verbi"
+    },
+    {
+      "find": "innovativo",
+      "replace": "nuovo",
+      "family": "aggettivi"
+    },
+    {
+      "find": "innovativa",
+      "replace": "nuova",
+      "family": "aggettivi"
+    },
+    {
+      "find": "innovativi",
+      "replace": "nuovi",
+      "family": "aggettivi"
+    },
+    {
+      "find": "innovative",
+      "replace": "nuove",
+      "family": "aggettivi"
+    },
+    {
+      "find": "straordinario",
+      "replace": "ottimo",
+      "family": "aggettivi"
+    },
+    {
+      "find": "straordinaria",
+      "replace": "ottima",
+      "family": "aggettivi"
+    },
+    {
+      "find": "straordinari",
+      "replace": "ottimi",
+      "family": "aggettivi"
+    },
+    {
+      "find": "straordinarie",
+      "replace": "ottime",
+      "family": "aggettivi"
+    },
+    {
+      "find": "cruciale",
+      "replace": "importante",
+      "family": "aggettivi"
+    },
+    {
+      "find": "cruciali",
+      "replace": "importanti",
+      "family": "aggettivi"
+    },
+    {
+      "find": "fondamentale",
+      "replace": "importante",
+      "family": "aggettivi"
+    },
+    {
+      "find": "fondamentali",
+      "replace": "importanti",
+      "family": "aggettivi"
+    },
+    {
+      "find": "essenziale",
+      "replace": "importante",
+      "family": "aggettivi"
+    },
+    {
+      "find": "essenziali",
+      "replace": "importanti",
+      "family": "aggettivi"
+    },
+    {
+      "find": "imprescindibile",
+      "replace": "che serve",
+      "family": "aggettivi"
+    },
+    {
+      "find": "indimenticabile",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "indimenticabili",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "senza precedenti",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "all'avanguardia",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "di altissima qualità",
+      "replace": "di qualità",
+      "family": "aggettivi"
+    },
+    {
+      "find": "unico nel suo genere",
+      "replace": "raro",
+      "family": "aggettivi"
+    },
+    {
+      "find": "unica nel suo genere",
+      "replace": "rara",
+      "family": "aggettivi"
+    },
+    {
+      "find": "vero e proprio",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "vera e propria",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "veri e propri",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "vere e proprie",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "letteralmente",
+      "replace": "",
+      "family": "aggettivi"
+    },
+    {
+      "find": "sinergia",
+      "replace": "collaborazione",
+      "family": "sostantivi"
+    },
+    {
+      "find": "sinergie",
+      "replace": "collaborazioni",
+      "family": "sostantivi"
+    },
+    {
+      "find": "valore aggiunto",
+      "replace": "vantaggio",
+      "family": "sostantivi"
+    },
+    {
+      "find": "tassello fondamentale",
+      "replace": "pezzo importante",
+      "family": "sostantivi"
+    },
+    {
+      "find": "chiave di volta",
+      "replace": "punto",
+      "family": "sostantivi"
+    },
+    {
+      "find": "binomio perfetto",
+      "replace": "accoppiata",
+      "family": "sostantivi"
+    },
+    {
+      "find": "mix perfetto",
+      "replace": "mix",
+      "family": "sostantivi"
+    },
+    {
+      "find": "un game changer",
+      "replace": "una svolta",
+      "family": "sostantivi"
+    },
+    {
+      "find": "un must have",
+      "replace": "da avere",
+      "family": "sostantivi"
+    },
+    {
+      "find": "un must",
+      "replace": "d'obbligo",
+      "family": "sostantivi"
+    },
+    {
+      "find": "contenuti di valore",
+      "replace": "contenuti utili",
+      "family": "sostantivi"
+    },
+    {
+      "find": "all'insegna dell'eccellenza",
+      "replace": "",
+      "family": "sostantivi"
+    },
+    {
+      "find": "all'insegna della qualità",
+      "replace": "",
+      "family": "sostantivi"
+    },
+    {
+      "find": "qualità e professionalità",
+      "replace": "qualità e mestiere",
+      "family": "sostantivi"
+    },
+    {
+      "find": "passione e dedizione",
+      "replace": "cura e pazienza",
+      "family": "sostantivi"
+    },
+    {
+      "find": "passione e professionalità",
+      "replace": "cura e mestiere",
+      "family": "sostantivi"
+    },
+    {
+      "find": "la massima attenzione ai dettagli",
+      "replace": "precisione",
+      "family": "sostantivi"
+    },
+    {
+      "find": "massima attenzione ai dettagli",
+      "replace": "precisione",
+      "family": "sostantivi"
+    },
+    {
+      "find": "inoltre,",
+      "replace": "e poi",
+      "family": "connettivi"
+    },
+    {
+      "find": "inoltre",
+      "replace": "e",
+      "family": "connettivi"
+    },
+    {
+      "find": "tuttavia,",
+      "replace": "però",
+      "family": "connettivi"
+    },
+    {
+      "find": "pertanto,",
+      "replace": "quindi",
+      "family": "connettivi"
+    },
+    {
+      "find": "di conseguenza,",
+      "replace": "così",
+      "family": "connettivi"
+    },
+    {
+      "find": "pertanto",
+      "replace": "quindi",
+      "family": "connettivi"
+    },
+    {
+      "find": "tuttavia",
+      "replace": "però",
+      "family": "connettivi"
+    },
+    {
+      "find": "ciò nonostante",
+      "replace": "però",
+      "family": "connettivi"
+    },
+    {
+      "find": "nonostante ciò",
+      "replace": "però",
+      "family": "connettivi"
+    },
+    {
+      "find": "di conseguenza",
+      "replace": "così",
+      "family": "connettivi"
+    },
+    {
+      "find": "in quest'ottica",
+      "replace": "così",
+      "family": "connettivi"
+    },
+    {
+      "find": "in tal senso",
+      "replace": "",
+      "family": "connettivi"
+    },
+    {
+      "find": "a tal proposito",
+      "replace": "",
+      "family": "connettivi"
+    },
+    {
+      "find": "al fine di",
+      "replace": "per",
+      "family": "connettivi"
+    },
+    {
+      "find": "allo scopo di",
+      "replace": "per",
+      "family": "connettivi"
+    },
+    {
+      "find": "in altre parole",
+      "replace": "cioè",
+      "family": "connettivi"
+    },
+    {
+      "find": "senza ombra di dubbio",
+      "replace": "",
+      "family": "connettivi"
+    },
+    {
+      "find": "senza alcun dubbio",
+      "replace": "",
+      "family": "connettivi"
+    }
+  ],
+  "phrases": [
+    {
+      "find": "in un mondo sempre più frenetico",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "in un mondo sempre più connesso",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "in un mondo sempre più digitale",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "in un mondo sempre più veloce",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "in un mondo sempre più",
+      "replace": "",
+      "family": "aperture",
+      "scope": "clause"
+    },
+    {
+      "find": "in un mondo in cui",
+      "replace": "",
+      "family": "aperture",
+      "scope": "clause"
+    },
+    {
+      "find": "in un mondo in continua evoluzione",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "in un mondo in costante evoluzione",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "nel frenetico mondo di oggi",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "nella frenesia della vita quotidiana",
+      "replace": "tra mille impegni",
+      "family": "aperture"
+    },
+    {
+      "find": "nel panorama attuale",
+      "replace": "",
+      "family": "aperture",
+      "scope": "clause"
+    },
+    {
+      "find": "nell'era digitale",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "al giorno d'oggi",
+      "replace": "oggi",
+      "family": "aperture"
+    },
+    {
+      "find": "in un'epoca in cui",
+      "replace": "ora che",
+      "family": "aperture"
+    },
+    {
+      "find": "parliamoci chiaro",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "diciamocelo",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "è innegabile che",
+      "replace": "si sa che",
+      "family": "aperture"
+    },
+    {
+      "find": "non è un segreto che",
+      "replace": "si sa che",
+      "family": "aperture"
+    },
+    {
+      "find": "è importante sottolineare che",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "vale la pena sottolineare che",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "è bene ricordare che",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "è fondamentale",
+      "replace": "serve",
+      "family": "aperture"
+    },
+    {
+      "find": "è essenziale",
+      "replace": "serve",
+      "family": "aperture"
+    },
+    {
+      "find": "è cruciale",
+      "replace": "conta",
+      "family": "aperture"
+    },
+    {
+      "find": "riveste un ruolo fondamentale",
+      "replace": "conta",
+      "family": "aperture"
+    },
+    {
+      "find": "gioca un ruolo chiave",
+      "replace": "conta",
+      "family": "aperture"
+    },
+    {
+      "find": "svolge un ruolo cruciale",
+      "replace": "conta",
+      "family": "aperture"
+    },
+    {
+      "find": "svolge un ruolo fondamentale",
+      "replace": "conta",
+      "family": "aperture"
+    },
+    {
+      "find": "a 360 gradi",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "a 360°",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "a tutto tondo",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "fare la differenza",
+      "replace": "contare",
+      "family": "aperture"
+    },
+    {
+      "find": "fa la differenza",
+      "replace": "conta",
+      "family": "aperture"
+    },
+    {
+      "find": "fanno la differenza",
+      "replace": "contano",
+      "family": "aperture"
+    },
+    {
+      "find": "un'esperienza unica",
+      "replace": "un'esperienza",
+      "family": "aperture"
+    },
+    {
+      "find": "unica e indimenticabile",
+      "replace": "",
+      "family": "aperture"
+    },
+    {
+      "find": "in modo semplice e veloce",
+      "replace": "in fretta",
+      "family": "aperture"
+    },
+    {
+      "find": "semplice e veloce",
+      "replace": "veloce",
+      "family": "aperture"
+    },
+    {
+      "find": "il punto di riferimento per",
+      "replace": "il posto giusto per",
+      "family": "aperture"
+    },
+    {
+      "find": "al livello successivo",
+      "replace": "un passo avanti",
+      "family": "aperture"
+    },
+    {
+      "find": "al prossimo livello",
+      "replace": "un passo avanti",
+      "family": "aperture"
+    },
+    {
+      "find": "in conclusione",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "in definitiva",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "in sintesi",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "per concludere",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "tirando le somme",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "scopri di più",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "non perdere l'occasione",
+      "replace": "",
+      "family": "chiusure",
+      "scope": "sentence"
+    },
+    {
+      "find": "non lasciarti sfuggire",
+      "replace": "",
+      "family": "chiusure",
+      "scope": "sentence"
+    },
+    {
+      "find": "non aspettare oltre",
+      "replace": "",
+      "family": "chiusure",
+      "scope": "sentence"
+    },
+    {
+      "find": "il momento è adesso",
+      "replace": "",
+      "family": "chiusure",
+      "scope": "sentence"
+    },
+    {
+      "find": "cosa aspetti?",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "che aspetti?",
+      "replace": "",
+      "family": "chiusure"
+    },
+    {
+      "find": "seguimi per altri contenuti",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "seguimi per altri consigli",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "seguici per altri contenuti",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "seguimi per non perderti",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "tagga un amico",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "tagga un'amica",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "tagga qualcuno",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "tagga chi",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "salva questo post",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "salva questo reel",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "metti like",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "lascia un like",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "fammi sapere nei commenti",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "fatemi sapere nei commenti",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "scrivimelo nei commenti",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "condividi con chi",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "condividilo con chi",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "ciao ragazzi",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "ciao a tutti",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "in questo video vi mostro",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "in questo video ti mostro",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "in questo video vi spiego",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "in questo video",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "in questo reel",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "oggi vi parlo di",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "oggi vi mostro",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "oggi vediamo insieme",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "vediamo insieme",
+      "replace": "vediamo",
+      "family": "instagram"
+    },
+    {
+      "find": "non scorrere",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "fermati un attimo",
+      "replace": "",
+      "family": "instagram",
+      "scope": "sentence"
+    },
+    {
+      "find": "nessuno ne parla",
+      "replace": "pochi lo fanno",
+      "family": "instagram"
+    },
+    {
+      "find": "nessuno te lo dice",
+      "replace": "pochi lo dicono",
+      "family": "instagram"
+    },
+    {
+      "find": "questo ha cambiato tutto",
+      "replace": "ha funzionato",
+      "family": "instagram"
+    },
+    {
+      "find": "plot twist",
+      "replace": "",
+      "family": "instagram"
+    },
+    {
+      "find": "l'algoritmo ama",
+      "replace": "Instagram spinge",
+      "family": "instagram"
+    },
+    {
+      "find": "battere l'algoritmo",
+      "replace": "avere più copertura",
+      "family": "instagram"
+    }
+  ],
+  "structures": [
+    {
+      "id": "non-solo",
+      "regex": "(?i)\\bnon (?:solo|soltanto|solamente)\\b[^.!?\\n]{2,80}?\\bma(?: anche)?\\b",
+      "name": "\"Non solo X, ma anche Y\"",
+      "fix": "Dividila in due frasi, oppure togli la metà più debole."
+    },
+    {
+      "id": "non-e-x-e-y",
+      "regex": "(?i)\\bnon (?:è|e'|sono|si tratta di)\\s+(?:solo |soltanto |semplicemente |un semplice |una semplice )?[^.!?\\n]{2,60}[,.;:!]\\s*(?:è|e'|sono|si tratta di)\\b",
+      "name": "\"Non è X, è Y\" / \"Non si tratta di X. Si tratta di Y\"",
+      "fix": "Di' subito Y. Il ribaltamento è la firma della macchina."
+    },
+    {
+      "id": "piu-di-un-semplice",
+      "regex": "(?i)\\b(?:è|sono) (?:molto |ben )?più (?:di|che) (?:un |una |uno |un'|dei |delle )?(?:semplice|semplici|banale)\\b",
+      "name": "\"È molto più di un semplice X\"",
+      "fix": "Di' cos'è, con un dettaglio che si vede. La gradazione \"più di un semplice\" è un riflesso."
+    },
+    {
+      "id": "domanda-retorica",
+      "regex": "(?im)(?:^|(?<=[.!?] ))\\s*(?:il risultato|la parte migliore|il bello|il segreto|il problema|la verità|la sorpresa|il motivo|la differenza|la soluzione|il trucco|la cosa migliore|il punto)\\?",
+      "name": "Domanda retorica di una parola (\"Il risultato?\")",
+      "fix": "Rispondi nella frase, senza mettere in scena la rivelazione."
+    },
+    {
+      "id": "ecco-cosa",
+      "regex": "(?i)\\becco cosa (?:ho|abbiamo) imparato\\b|\\b(?:ti|vi) svelo (?:il segreto|un segreto|i segreti)\\b",
+      "name": "\"Ecco cosa ho imparato\" / \"Ti svelo il segreto\"",
+      "fix": "Di' la cosa. Salta l'annuncio."
+    },
+    {
+      "id": "terna",
+      "regex": "(?i)\\b[\\wàèéìòù']+,\\s+[\\wàèéìòù']+\\s+ed?\\s+[\\wàèéìòù']+[.!]",
+      "name": "Terna (\"veloce, preciso e professionale.\")",
+      "fix": "Due cose o quattro. Tre è il ritmo di default del modello."
+    },
+    {
+      "id": "razzo",
+      "regex": "[\\U0001F680\\U0001F525\\U0001F4A1\\u2728\\U0001F3AF]",
+      "name": "Emoji razzo / fuoco / lampadina / scintille / bersaglio",
+      "fix": "Al massimo un'emoji, e non una di queste cinque."
+    },
+    {
+      "id": "muro-hashtag",
+      "regex": "(?:#\\w+[ \\t]*){5,}",
+      "name": "Muro di hashtag (5 o più)",
+      "fix": "Tre hashtag. Il muro non porta più copertura."
+    },
+    {
+      "id": "come-ia",
+      "regex": "(?i)\\bcome (?:intelligenza artificiale|modello linguistico|un'ia|assistente virtuale)\\b",
+      "name": "Riferimento al modello",
+      "fix": "Cancella la frase."
+    },
+    {
+      "id": "in-conclusione",
+      "regex": "(?im)^\\s*(?:in conclusione|in sintesi|per concludere|in definitiva|tirando le somme|riassumendo)\\b",
+      "name": "Apertura da tema scolastico",
+      "fix": "Un post non ha bisogno del paragrafo di conclusione."
+    },
+    {
+      "id": "esca-commenti",
+      "regex": "(?im)(?:\\bche ne pensate\\?|\\bche ne pensi\\?|\\be voi\\?|\\be tu\\?|\\bsei d'accordo\\?|\\bsiete d'accordo\\?|\\bchi altro\\b[^\\n]*\\?|\\bsbaglio\\?)\\s*$",
+      "name": "Domanda-esca riflessa (\"Che ne pensate?\")",
+      "fix": "Fai una domanda che potresti fare solo tu, sulla cosa precisa che hai appena detto."
+    },
+    {
+      "id": "non-scorrere",
+      "regex": "(?im)^\\s*(?:non scorrere|non scrollare|fermati(?: un attimo)?|aspetta[,!.]? non (?:scorrere|scrollare)|stop allo scroll)\\b",
+      "name": "Apertura \"Non scorrere\"",
+      "fix": "Lo stop dello scroll deve essere l'affermazione stessa. Chiedere attenzione dice che non l'hai ancora guadagnata."
+    },
+    {
+      "id": "preambolo-video",
+      "regex": "(?i)\\b(?:in questo (?:video|reel|post)|nel video di oggi|oggi (?:vi|ti) (?:parlo|mostro|spiego|faccio vedere|racconto)|(?:vi|ti) (?:mostro|spiego|faccio vedere) come|ciao ragazzi|ciao a tutti|bentornat[io]|vediamo insieme)\\b",
+      "name": "Preambolo video (\"Ciao ragazzi, oggi vi mostro\")",
+      "fix": "Cancellalo e parti dal risultato. I primi due secondi decidono tutto il reel."
+    },
+    {
+      "id": "elenco-emoji",
+      "regex": "(?m)^\\s*[\\U0001F300-\\U0001FAFF✅➡⬅✔✨]\\s*\\S",
+      "name": "Elenco puntato con emoji",
+      "fix": "Usa un trattino o un a capo. L'elenco con emoji è la cosa più da template in una caption."
+    },
+    {
+      "id": "maiuscole",
+      "regex": "\\b[A-ZÀ-Ý]{3,}\\b(?:\\s+\\b[A-ZÀ-Ý]{3,}\\b){2,}",
+      "name": "Tre o più parole urlate in fila",
+      "fix": "Il maiuscolo è una manopola del volume, non un evidenziatore. Una parola, al massimo."
+    },
+    {
+      "id": "esca-follow",
+      "regex": "(?i)\\b(?:seguimi per|seguici per|tagga (?:un amico|un'amica|una persona|qualcuno|chi)|metti (?:un )?like|lascia un like|doppio tap|condividi(?:lo)? con chi|salva (?:questo|il) (?:post|reel)|fammi sapere nei commenti|fatemi sapere nei commenti|scrivimelo nei commenti)\\b",
+      "name": "Esca riflessa: follow, tag, like",
+      "fix": "Chiedi l'unica azione che questo post si è guadagnato. La richiesta generica abitua il pubblico a ignorarle tutte."
+    },
+    {
+      "id": "pressione-promo",
+      "regex": "(?i)\\b(?:non lasciarti sfuggire|non perdere l'occasione|cosa aspetti\\?|che aspetti\\?|affrettati|corri (?:a|da) )",
+      "name": "Pressione da volantino (\"Non lasciarti sfuggire\")",
+      "fix": "Di' la scadenza vera, con la data. Se non c'è una scadenza, non inventarla."
+    }
+  ]
+}
