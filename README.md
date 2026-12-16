@@ -262,7 +262,7 @@ usano solo la libreria standard.
 | humanizer: punteggio medio AI / dopo humanize.py / riscritto a mano | 17,5 / 35,5 / 74,0 |
 | humanizer: riscritture a mano con verdetto PASS | 4/10 (le altre REVIEW) |
 | caption: richieste e parola chiave esatte su 10 caption | 10/10 (originale: 1/10) |
-| controlli totali | 400/400 |
+| controlli totali | 401/401 |
 
 L'AUC si legge come nell'originale: la probabilità che un hook buono preso a
 caso prenda più di uno scarso. 0,50 è una moneta, 1,00 è separazione perfetta.
@@ -362,6 +362,7 @@ skills/ig-profile/rubric.json      il voto del profilo su 100
 templates/voice.md                 il tuo profilo di voce. Compilalo per primo.
 templates/voice-esempio-barbiere.md  un voice.md compilato, di fantasia
 tests/                             corpus italiano e test (python tests/run_all.py)
+tests/originale/hookscore.py       lo script originale inglese, solo per il confronto nei test
 ```
 
 ## Crediti

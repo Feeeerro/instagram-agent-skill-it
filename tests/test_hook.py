@@ -16,7 +16,6 @@ import json
 import os
 import re
 import statistics
-import subprocess
 import sys
 
 from _util import ROOT, Checker, auc, load_corpus, load_skill_module
@@ -26,14 +25,13 @@ bt = load_skill_module("ig-reel", "beats")
 sil = load_skill_module("ig-reel", "sillabe")
 
 
+ORIGINAL = os.path.join(ROOT, "tests", "originale", "hookscore.py")
+
+
 def original_scores(hooks):
-    """Punteggi dello script originale inglese (dalla storia git), se c'è."""
-    try:
-        src = subprocess.run(["git", "show", "f408778:skills/ig-reel/hookscore.py"],
-                             cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
-                             check=True).stdout
-    except (OSError, subprocess.CalledProcessError):
-        return None
+    """Punteggi dello script originale inglese, dalla copia in tests/originale/."""
+    with open(ORIGINAL, encoding="utf-8") as fh:
+        src = fh.read()
     ns = {"__name__": "hookscore_originale"}
     exec(compile(src, "hookscore_originale.py", "exec"), ns)
     return [ns["run"](h)[1] for h in hooks]
@@ -53,9 +51,10 @@ def main():
     print(f"  scarsi sotto la mediana buoni:  {below}/{len(bs)}  (mediana buoni {med:.1f})")
     print(f"  media buoni {statistics.mean(gs):.1f}, media scarsi {statistics.mean(bs):.1f}")
     orig = original_scores(good + bad)
-    if orig:
-        oa = auc(orig[:len(good)], orig[len(good):])
-        print(f"  stesso corpus, script originale inglese: AUC {oa:.2f}")
+    oa = auc(orig[:len(good)], orig[len(good):])
+    print(f"  stesso corpus, script originale inglese: AUC {oa:.2f}")
+    # Il confronto non deve più sparire in silenzio: se l'originale manca, il test fallisce.
+    c.check(len(orig) == len(good) + len(bad), "punteggi dello script originale mancanti")
     c.check(a >= 0.80, f"AUC troppo bassa: {a:.2f}")
     c.check(statistics.mean(gs) > statistics.mean(bs), "la media dei buoni non supera quella degli scarsi")
 
