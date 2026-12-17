@@ -13,8 +13,11 @@ Cosa NON è:  un predittore di visualizzazioni. La versione originale inglese
 è stata provata su 74 hook veri: distingue bene un hook vero da uno scritto
 apposta male (AUC 0.83) e quasi per niente le hit di un creator dai suoi flop
 (AUC 0.56, dove 0.50 è una moneta). Questa versione italiana è stata provata
-solo su un piccolo corpus scritto a mano (tests/corpus/hook.json): i suoi
-numeri sono nel README e in tests/test_hook.py, e valgono per quel corpus.
+su 160 hook veri trascritti a mano da 10 account italiani di attività locali
+(tests/corpus/hook.json): successi contro flop dello stesso account AUC 0.53
+(originale sugli stessi hook: 0.50), cioè una moneta; hook veri contro 12
+scritti apposta male AUC 0.65 (originale: 0.70). Sui 4 account tenuti da
+parte e guardati una volta sola: 0.43 e 0.61. Dettagli nel README.
 
 Usalo per quello che misura bene: becca saluti, preamboli, hook senza niente
 di concreto e hook che durano cinque secondi. Non ti dirà quale di due hook
@@ -33,6 +36,8 @@ Uso
   python3 hookscore.py --hook "Ho perso 600 euro a ottobre per gli appuntamenti saltati."
   python3 hookscore.py - < hook.txt
   python3 hookscore.py hook.txt --json
+  python3 hookscore.py --hook "Il taglio che chiedono tutti a dicembre" --schermo
+                                                # hook solo scritto a schermo
 """
 
 import argparse
@@ -81,21 +86,31 @@ MONEY_WORDS = {
 
 # Parole che mettono qualcosa in gioco. Un hook senza nessuna è
 # un'affermazione; con una è un motivo per continuare a guardare.
+# Niente congiunzioni e avverbi di tutti i giorni (ma, però, non, solo, sempre,
+# già, ancora, prima, invece, davvero): stanno in quasi ogni frase parlata, e
+# contarli misurava la lunghezza dell'hook, non la tensione.
 STAKES = {
     "smetti", "smettila", "smettere", "basta", "mai", "sbagliato", "sbagliata",
     "sbagliati", "sbagliate", "sbagli", "sbagliando", "errore", "errori", "perso",
     "persa", "persi", "perdere", "perdi", "perdo", "costa", "costano", "costato",
     "costata", "costati", "rovinato", "rovinata", "rovina", "rovinare", "fallito",
-    "nessuno", "nessun", "nessuna", "non", "niente", "nulla", "licenziato",
+    "nessuno", "nessun", "nessuna", "niente", "nulla", "licenziato",
     "cancellato", "buttato", "buttati", "sprecato", "sprecati", "truffa", "bugia",
-    "falso", "verità", "segreto", "nascosto", "rubato", "prima", "primo", "finché",
-    "invece", "ma", "però", "tranne", "problema", "rischio", "pericolo",
-    "attenzione", "occhio", "dovresti", "ancora", "già", "solo", "soltanto",
-    "senza", "contro", "vs", "davvero", "gratis", "pagato", "pagare", "odio",
+    "falso", "verità", "segreto", "nascosto", "rubato", "finché",
+    "tranne", "problema", "rischio", "pericolo",
+    "attenzione", "occhio", "dovresti",
+    "senza", "contro", "vs", "gratis", "pagato", "pagare", "odio",
     "odiavo", "odiano", "peggio", "peggiore", "vietato", "colpa", "chiuso",
     "chiudere", "vuoto", "vuota", "saltato", "saltati", "disdetto", "scappano",
-    "rifiutato", "ultimo", "ultimi", "troppo", "mancava", "manca", "sempre",
+    "rifiutato", "ultimo", "ultimi", "troppo", "mancava", "manca",
 }
+
+# La tensione parlata più comune non è una parola ma una frase rivolta a chi
+# guarda: una negazione su di lui ("non ti vergogni", "non hai mai") o una
+# domanda in seconda persona ("Ti vuoi sbrigare a prenotare?").
+NEG_YOU_RE = re.compile(
+    r"(?i)\bnon (?:ti|te|vi|ve|hai|sei|devi|puoi|sai|vuoi|fai|stai|avete|siete|"
+    r"dovete|potete|volete|sapete|fate|state)\b")
 
 # Aperture che spendono il primo secondo a non dire niente.
 WEAK_OPENERS = [
@@ -159,8 +174,9 @@ def _low(w):
     return w.lower().replace("’", "'")
 
 
-def check_length(text):
-    """Un hook deve arrivare prima che il pollice si muova: tre-quattro secondi al massimo."""
+def check_length(text, schermo=False):
+    """Un hook deve arrivare prima che il pollice si muova: tre-quattro secondi al massimo.
+    schermo=True se l'hook è solo testo a schermo: lì conta anche quante righe occupa."""
     syl = sillabe.count(text)
     secs = syl / SPS
     chars = len(text.strip())
@@ -172,7 +188,7 @@ def check_length(text):
         score = clamp(100 - (11 - syl) * 9)
     else:
         score = clamp(100 - (syl - 26) * 5)
-    if chars > 60:                       # due righe di testo grande a schermo
+    if schermo and chars > 60:           # più di due righe di testo grande a schermo
         score -= 12
     return clamp(score), (f"{len(words(text))} parole, {syl} sillabe, {chars} caratteri, "
                           f"~{secs:.1f}s detto (meglio 11-26 sillabe)")
@@ -203,6 +219,9 @@ def check_stakes(text):
     markers = sorted({x for x in w if x in STAKES})
     if re.search(r"€\s?\d|\d\s?(?:€|euro\b)", text, re.IGNORECASE):
         markers.append("un prezzo")
+    domande = re.findall(r"[^.!?]*\?", text)
+    if NEG_YOU_RE.search(text) or any(YOU_RE.search(d) for d in domande):
+        markers.append("si rivolge a chi guarda")
     n = len(markers)
     score = {0: 20.0, 1: 70.0}.get(n, 100.0)
     detail = f"{n} elementi di tensione" + (f": {', '.join(markers[:4])}" if markers else
@@ -261,9 +280,9 @@ def check_address(text):
 CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
 
 
-def run(text):
+def run(text, schermo=False):
     results = {
-        "LENGTH": check_length(text),
+        "LENGTH": check_length(text, schermo),
         "SPECIFICITY": check_specificity(text),
         "STAKES": check_stakes(text),
         "FRONTLOAD": check_frontload(text),
@@ -316,7 +335,8 @@ def render_table(rows, out=sys.stdout):
         print(f"        più debole: {r['weakest']} ({r['checks'][r['weakest']]['score']:.0f})", file=out)
         for f in r["flags"]:
             print(f"        bloccante: {f}", file=out)
-    print("\nGira il primo. Se il primo è sotto 50, nessuno di questi è l'hook.\n",
+    print("\nIl punteggio trova gli errori evidenti, non prevede le visualizzazioni.\n"
+          "Scarta i SCARTA e sistema i bloccanti; tra gli altri scegli tu.\n",
           file=out)
 
 
@@ -328,6 +348,8 @@ def main():
     ap.add_argument("input", nargs="?", default="-", help="file con un hook per riga, oppure -")
     ap.add_argument("--hook", help="valuta un solo hook passato da riga di comando")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--schermo", action="store_true",
+                    help="l'hook è solo testo a schermo, non detto a voce")
     args = ap.parse_args()
 
     if args.hook:
@@ -341,7 +363,7 @@ def main():
 
     payload = []
     for line in lines:
-        results, overall, verdict, flags = run(line)
+        results, overall, verdict, flags = run(line, args.schermo)
         payload.append({
             "hook": line,
             "checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in results.items()},
@@ -356,7 +378,7 @@ def main():
         return
 
     if len(payload) == 1:
-        results, overall, verdict, flags = run(lines[0])
+        results, overall, verdict, flags = run(lines[0], args.schermo)
         render_one(lines[0], results, overall, verdict, flags)
     else:
         render_table(sorted(payload, key=lambda r: -r["score"]))

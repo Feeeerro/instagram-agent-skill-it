@@ -1,37 +1,1459 @@
 {
-  "nota": "20 hook buoni e 10 volutamente scarsi, in italiano parlato, per attività locali. Scritti a mano per questo test, prima di guardare i punteggi di hookscore.py. NON sono hook veri presi da account reali: il test misura se lo script separa un hook scritto bene da uno scritto male, non se prevede le visualizzazioni. Numeri e nomi sono di fantasia.",
+  "nota": "Hook veri trascritti a mano da reel italiani pubblici (buoni) e hook scritti male apposta dal proprietario del progetto senza guardare lo script (scarsi). 'gruppo': sviluppo si usa per correggere le regole, verifica si guarda una volta sola alla fine.",
   "buoni": [
-    "Ho perso 600 euro a ottobre per gli appuntamenti saltati.",
-    "Smetti di lavarti i capelli tutti i giorni.",
-    "Nessun barbiere te lo dice: la sfumatura dura tre settimane.",
-    "Questa barba ha richiesto 40 minuti e un panno bollente.",
-    "Il martedì mattina non viene nessuno. Ecco cosa abbiamo fatto.",
-    "Le sagne con i ceci le facciamo solo il giovedì, e finiscono alle nove.",
-    "Non ti serve lo shampoo da 30 euro.",
-    "Da gennaio il taglio costa due euro in più. Ti spiego perché.",
-    "Abbiamo venduto 200 pizze in una sera senza fare pubblicità.",
-    "Stai asciugando i capelli al contrario, e non è colpa tua.",
-    "Cera o pasta? Le ho usate un mese ciascuna.",
-    "Questa signora non tagliava i capelli da tre anni.",
-    "Su 100 clienti di ottobre, 62 sono arrivati da Instagram.",
-    "Il cliente non ha sempre ragione. Sulla riga laterale, mai.",
-    "Ho fatto la gavetta otto anni a Milano. Qui faccio il contrario.",
-    "Copiati il messaggio che mando a chi non si presenta.",
-    "Se la barba ti prude dopo tre giorni, guarda qui.",
-    "Tre errori che rovinano la piega. Il secondo lo fai stamattina.",
-    "\"Da voi costa troppo.\" Va bene, ti faccio vedere cosa paghi.",
-    "Venerdì ho rifatto lo stesso taglio a padre e figlio, 40 anni di differenza."
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 11600,
+      "hook": "Dai quanto vogliamo tagliare? Ma non lo so fra tagliami due dita dai",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 11000,
+      "hook": "Questo ragazzo mi ha chiesto di fare due punti luce, una sgonfiata un po' ovunque, mo' ti faccio vedere come si fa",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 8627,
+      "hook": "Che facciamo di bello? Allora mi piace la lunghezza dei capelli...",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 7454,
+      "hook": "\"Cliente in ritardo di 10 minuti\" \"Cliente in anticipo di 10 minuti\" \"Clienti in orario\"",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 6960,
+      "hook": "Che facciamo? Li accorciamo un bel po'. Facciamo un punto luce classico?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 5810,
+      "hook": "Oggi facciamo una sfumatura medio bassa a pelle",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 5751,
+      "hook": "Che facciamo oggi? Allora una sfumatura bassa a pelle",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 5434,
+      "hook": "Che dici che facciamo? Facciamo il solito tanto lo sai",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 3033,
+      "hook": "Adesso accorciamo tutta questa parte qua, classico punto luce e diamo una svolta a sto pischello",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 2861,
+      "hook": "Sto ragazzo mi ha chiesto due punti luce, una sgonfiata un po' ovunque e ora vi faccio vedere come si fa",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 2749,
+      "hook": "Se vieni qua te paghiamo noi per farti bello. Siamo matti eh, però non fino a questo punto",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 2575,
+      "hook": "Questo taglio noi di amazing cut lo facciamo pagare 22. Però alcuni lo possono pagare 15",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 1843,
+      "hook": "Oh ce l'hai fatta a tornare eh? Ci sta ci sta dopo un mese. E daje no!",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 1645,
+      "hook": "Ti vuoi sbrigare a prendere l'appuntamento per Natale? Ma che vuoi fare il panettone a tavola pure te?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 1629,
+      "hook": "Che dici come li facciamo? Tutto bene tutto bene, i soliti punti luce abbastanza bassi",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@amazing_cut_barbershop",
+      "follower": 11634,
+      "mediana": 3476,
+      "visualizzazioni": 1549,
+      "hook": "Ma vi ricordate che da noi ogni euro speso è un punto?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 105000,
+      "hook": "A chi sta bene il biondo miele. Se sbagli tra biondo caldo e biondo freddo sembri stanca",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 56900,
+      "hook": "Nel 2027 tre biondi saranno ovunque. Sono Andrea de Micheli e sono ad Avenza e faccio biondi da più di 10 anni",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 31700,
+      "hook": "A Stefano De Martino mi sa che piacciono tutte more. Perchè a Sanremo quest'anno sono tutte more",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 16000,
+      "hook": "Il biondo è da ricche? Una di queste due spende il doppio per mantenerlo. Secondo te quale?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 14500,
+      "hook": "Non saprei cosa fare perchè sono troppo sensibilizzati. Io ho paura che mi rimangono in mano questi capelli",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 13300,
+      "hook": "Mi sono rifiutato di fare questo biondo e alla fine capirai perchè quella cliente oggi mi ringrazia",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 12500,
+      "hook": "Ah raga parlo io che lei è afona. Allora qua abbiamo una situazione disastrosa",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 12300,
+      "hook": "Tu ce l'hai con me? Ce l'hai con lei? Si Si. Allora ragazzi questo è forse uno degli ultimi video che vedrete miei",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 7443,
+      "hook": "Faccio biondi ad Avenza da più di dieci anni. Ma la domanda che mi fanno più spesso è ma dove siete esattamente?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 7417,
+      "hook": "Eh un bel cambiamento ahahah. Dicevi che mi ricordava far la ciocca prova che avevamo già visto insieme",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 7137,
+      "hook": "Allora tesoro a parte sì sono rimasti bellissimi. Anche la ricrescita proprio naturale. Belli belli da marzo dicevi? Si si",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 6175,
+      "hook": "Come fai a capire se una ragazza è bionda natuale o ti sta mentendo?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 5927,
+      "hook": "Meches o schiariture? Non sono uguali e se le confondi chiedi un biondo e esci con un altro",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 5831,
+      "hook": "Cosa vorresti fare inanzitutto? Se hai delle foto. Dalle foto mi ha detto di cercarle prima ma non ne ho idea",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 5312,
+      "hook": "Questo è il regalo di natale che piacciono a tutte le donne. Soprattutto a quelle che corrono sempre",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@andreademicheli.hair",
+      "follower": 17180,
+      "mediana": 9283,
+      "visualizzazioni": 5103,
+      "hook": "Una cliente era entrata per delle schiariture e io l'ho portata in spa",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 214000,
+      "hook": "Sei sei un abbruzzese doc come me almeno una volta questo piatto in inverno lo devi mangiare",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 197000,
+      "hook": "Ieri sera jemme ite ije e la famije a magnà du' rustelle a un locale.",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 166000,
+      "hook": "Du' a nate le rustelle? Questa domanda qui in Abruzzo crea più problemi di due fratelli che litigano per l'eredità",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 133000,
+      "hook": "Vieni in vacanza in Abruzzo e non sai che piatto tipico Abruzzese vuoi mangiare?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 125000,
+      "hook": "Ma da quando Halloween è diventata una festa Abruzzese?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 118000,
+      "hook": "È uno spettacolo!",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 97200,
+      "hook": "Ecco le nostre screppelle mbusse. Cosa?! Guarda che io volevo mangiare il ramen stasera",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 65300,
+      "hook": "Questo ce l'hanno rubato i napoletani.",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 11700,
+      "hook": "Non ci si stanca mai di un piatto così",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 11200,
+      "hook": "Adesso con tutto questo caldo cosa c'è di meglio di un tagliere.",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 9924,
+      "hook": "Vigilia di Natale e Natale si festeggia insieme. Sì però ognuno a la casa su`",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 9211,
+      "hook": "POV: LA FRUTTA REALISTICA MANGIATELA VOI",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 8461,
+      "hook": "Vi abbiamo detto che qui dal primo si mangia solo cucina tipica abruzzese. Ma non è sempre così",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 7302,
+      "hook": "Ho una super novità per voi. È da un mese che ci chiamate, anzi prima",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 5334,
+      "hook": "Scommetto che quando vieni a cena qui e sei pieno, non ordini il dolce.",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ristorantedalprimo",
+      "follower": 3221,
+      "mediana": 15550,
+      "visualizzazioni": 2698,
+      "hook": "Quando nessuno vuole fare i video",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 23400,
+      "hook": "Ma nun te si' stufate a magnà lu smash burger? Ma invece l'hamburger di Frate Tac l'hai mai assaggiato?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 19100,
+      "hook": "Ma nun te si' stufate a magnà l'oss, quando puoi mangiare una bella bistecca",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 18900,
+      "hook": "Pure vicino a lu ponte del mare è nu burr!",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 16300,
+      "hook": "Le pork ribs cusci a Pescara, nun li magnate mai",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 12400,
+      "hook": "Oggi andiamo a dare un coppino ai nostri camerieri, per ogni commento negativo",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 12400,
+      "hook": "Stiamo cercando...un sostituto per Yarin",
+      "tipo": "schermo",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 10400,
+      "hook": "Come reagirei in base al numero di arrosticini che hai mangiato",
+      "tipo": "schermo",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 10200,
+      "hook": "Da Frate Tac c'è una nuova novità",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 4385,
+      "hook": "Ma Frate Tac mica è solo arristicini. Le pizze di Frate Tac le hai mai assaggiate",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 4345,
+      "hook": "Ma mo chi è lu pulled pork?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 4295,
+      "hook": "Arrosticini con il ketchup. Non ti capisco",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 4400,
+      "hook": "Oh ci vogliono solo 5 ingredienti. E allora perchè te lo fanno sempre male",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 2711,
+      "hook": "I tuoi dipendenti ti odiano. E ci credo se nun li fi magnà bone",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 2343,
+      "hook": "Un primo così non te lo sei mangiato mai",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 2332,
+      "hook": "Pasta all'uovo più buona d'abruzzo? Ovviamente da Frate Tac",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@osteria_frate_tac",
+      "follower": 4178,
+      "mediana": 6084,
+      "visualizzazioni": 2222,
+      "hook": "Ma con la pecora oltre agli arrosticini che ci facciamo?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 126000,
+      "hook": "Ogni mercoledì \"CARPE VOICE\" la tua voce, la tua serata. Carpe Diem Chieti Scalo",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 108000,
+      "hook": "Stai cercando il posto giusto per festeggiare il compleanno dei tuoi bambini?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 79600,
+      "hook": "Amici celiaci d'Abruzzo questa è per voi",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 75500,
+      "hook": "Nuova apertura. Carpe Diem Francavilla. Ciao. Apriamo a Francavilla!",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 66400,
+      "hook": "\"CARPE VOICE\" la tua voce, la tua serata. Carpe Diem Chieti Scalo",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 64400,
+      "hook": "Rendi i tuo Natale speciale con i panettoni Carpe Diem",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 60900,
+      "hook": "\"CARPE VOICE\" la tua voce, la tua serata. KARAOKE CON I 4SANTI Carpe Diem Chieti Scalo",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 59300,
+      "hook": "A Villa Raspa c'è un giardino nascosto dove mangiare la pizza",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 8368,
+      "hook": "Ce non hai ancora mangiato i nuovi fritti di Carpe Diem",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 8233,
+      "hook": "Siamo qui al Carpe Diem di Chieti Scalo, dove nasce la nostra pizza",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 8160,
+      "hook": "Riviviamo insieme uno dei momenti più emozionanti del nostro 2025",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 9574,
+      "hook": "Sulla pizza è meglio il vino o la birra?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 8108,
+      "hook": "Novità da Carpe Diem. Ti presentiamo due delle nostre pizze stagionali",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 6685,
+      "hook": "Carpe Diem il posto migliore dell'Aquila. Ci tornerò sicuramente",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 6681,
+      "hook": "Cremoso di bufala. Anche per voi celiaci",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@carpediem_pizza",
+      "follower": 27553,
+      "mediana": 34350,
+      "visualizzazioni": 6116,
+      "hook": "Scegliete le pasticcerie locali. Scegliete panettoni artigianali.",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 157000,
+      "hook": "La pulizia del viso non te la faccio neanche se mi paghi il doppio",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 45000,
+      "hook": "Ma non ti vergogni ad andare in giro così? So che dirai tanto con le scarpe chiuse non mi vede nessuno",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 33300,
+      "hook": "Il semipermanente non te lo faccio neanche se mi paghi il doppio",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 20000,
+      "hook": "Io la laminazione alle sopracciglia non te lo faccio",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 17300,
+      "hook": "Ti è mai capitato di avere le gambe più chiare rispetto al resto del corpo",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 9929,
+      "hook": "Tu vuoi il risultato subito, ma io non ho mica la bacchetta magica",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 8070,
+      "hook": "Scopriamo insieme i sei trattamenti più richiesti dalle nostre clienti in estate",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 7539,
+      "hook": "In estate le tue gambe sono più gonfie e pesanti?",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1689,
+      "hook": "Tu vuoi i risultati subito ma io mica ho la bacchetta magica",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1665,
+      "hook": "In estate la tua pelle ha bisogno di più idratazione",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1651,
+      "hook": "POV: è estate e la tua estetista ti vede più spesso di alcuni parenti.",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1639,
+      "hook": "POV: il tuo appuntamento dall'estetista è la tua seduta di terapia mensile",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1508,
+      "hook": "Tu pensi di risparmiare, invece stai solo continuando a spendere i tuoi soldi",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1394,
+      "hook": "Pelle spenta anche dopo la skincare?",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1339,
+      "hook": "Self-care is a priority; not a luxury",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@la_lacquerie_beautysalon",
+      "follower": 5245,
+      "mediana": 3102,
+      "visualizzazioni": 1241,
+      "hook": "Vuoi un'abbronzatura uniforme e duratura?",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 178000,
+      "hook": "Una notte completamente da soli in una spa privata",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 159000,
+      "hook": "POV: SIETE NEOGENITORI E AVETE TROVATO LA SPA PERFETTA PER VOI",
+      "tipo": "schermo",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 117000,
+      "hook": "Spa privata super romantica?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 85400,
+      "hook": "Stupisci la tua ragazza portandola qui",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 12000,
+      "hook": "Ma in spa ci si va solo in inverno?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 69400,
+      "hook": "Ma come funziona davvero una spa privata",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 25800,
+      "hook": "Un massaggio insieme al tuo partner",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 11800,
+      "hook": "Va bene, la spa privata è bella, ma sarà davvero pulita?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 6286,
+      "hook": "Se hai l'acne ho la soluzione per te",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 6223,
+      "hook": "C'è una cosa che nessuno fa più. Stare fermi",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 5939,
+      "hook": "Ti senti sempre stanco? Ho la soluzione per te",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 5938,
+      "hook": "Basta buttare sessanta euro nel cesso e andare nei soliti centri benessere",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 5690,
+      "hook": "Sei in una relazione e sei stanco della solita cena al ristorante?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 5350,
+      "hook": "Stupisci la tua ragazza portandola qui",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 4537,
+      "hook": "La spa più unica di tutta Bergamo",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@smeralda.private.spa",
+      "follower": 6610,
+      "mediana": 7868,
+      "visualizzazioni": 6542,
+      "hook": "Ehi Leo! Scommetti che ti faccio vedere la migliore spa di tutta Italia",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 30400,
+      "hook": "Pensa che papà c'ha i capelli bianchi così quanti anni avevi? Trent'anni",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 9938,
+      "hook": "Cosa stiamo per fare? Stiamo per fare un cambio drastico",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 7556,
+      "hook": "Comunque c'è questo commento che dice \"Sì ma non siete bravi\"",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 5033,
+      "hook": "Oggi taglio i capelli ad un ospite speciale",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 2896,
+      "hook": "Sei di Napoli e vuoi vincere un taglio gratis",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 2382,
+      "hook": "Scusa ma cosa sta...",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 2653,
+      "hook": "Ma che vuol dire quello è un bambino?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 2575,
+      "hook": "Questi tagli qua non li chiede più nessuno",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 1368,
+      "hook": "Overamente amma murì qua dentro?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 1323,
+      "hook": "Manu, Manu ma qual è la cera che vendete di più qua in negozio?",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 1256,
+      "hook": "Three, two, one go. Tre cose che ho imparato dal mio lavoro",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 1256,
+      "hook": "Una domanda che mi viene sempre fatta dai miei clienti",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 1234,
+      "hook": "Ancora leggo commenti di clienti che sono contro la prenotazione dal barbiere",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 1215,
+      "hook": "A Luigi andiamo ad applicare la nostra Matt Clay",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 1109,
+      "hook": "Tu! Hai mai fatto uno di questi? Fammelo sapere",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@barbersdigiulio_",
+      "follower": 1169,
+      "mediana": 1945,
+      "visualizzazioni": 834,
+      "hook": "Se cerchi una cera lucida, ma di facile rimozione e che dura tutto il giorno",
+      "tipo": "detto",
+      "gruppo": "verifica"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 97900,
+      "hook": "Presa larga, per una schiena più larga. Non è vero ti ho detto una cazzata",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 38200,
+      "hook": "Programmazione personalizzata, consigli alimentari, check, correzioni video, assistenza costante",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 26300,
+      "hook": "Ma quindi è vero che ti devi allenare 5 volte a settimana per vedere dei risultati?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 19700,
+      "hook": "Entri in palestra, non sai quali esercizi scegliere, hai paura di sbagliare",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 9370,
+      "hook": "Zero, trenta o 45 gradi. Qual è l'inclinazione migliore per allenare il tuo pettorale",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 8781,
+      "hook": "Oh ma che ti sei ingrassato? Ma Mattè ti vedo sciupato",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 7788,
+      "hook": "Le persone che non sopporto in palestra. Parte 2",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 7758,
+      "hook": "Allenarmi in palestra non mi piace, che alternative ho?",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 2713,
+      "hook": "Non hai bisogno di vivere in palestra per ottenere i risultati che vuoi",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 2637,
+      "hook": "Ma se durante le feste di Natale non seguo la dieta alla perfezione",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 2285,
+      "hook": "Lavori 10 ore al giorno perchè stai costruendo il tuo futuro",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 2142,
+      "hook": "Nelle alzate laterali al cavo, che cosa cambia se il cavo passa avanti o dietro il nostro corpo",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 1970,
+      "hook": "Se hai trent'anni e dopo due rampe di scale sei completamente senza fiato è un gran problema",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 1979,
+      "hook": "I personal trainer sono dei falliti o almeno falliamo molto più spesso di quello che vi facciamo vedere",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 1852,
+      "hook": "Se il tuo obiettivo è avere il fisico o la vita di un altra persona, stai sbagliando tutto",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@matteofabietticoaching",
+      "follower": 7642,
+      "mediana": 4034,
+      "visualizzazioni": 1472,
+      "hook": "Perchè durante un leg curl, nelle ultime ripetizioni, il bacino tende sempre a sollevarsi?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 12200,
+      "hook": "Ciao, sono Matteo Ballerio, lavoro nel mondo del fitness da oltre 16 anni",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 38600,
+      "hook": "Mi avete scritto, tutto bello. Ma il parcheggio?",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 25100,
+      "hook": "Ragazzi, ci siamo, ptroom apre l'ottavo studio",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 18600,
+      "hook": "Ragazzi, abbiamo già visto le sale interne del nostro nuovo studio ptroom0, ma oggi ci dedichiamo all'esterno",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 14900,
+      "hook": "Ecco i migliori 4 esercizi di attivazione che faccio prima di iniziare un allenamento",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 12500,
+      "hook": "Puoi anche allenarti 5 volte a settimana e comunque ottenere pochi risultati",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 12300,
+      "hook": "Oggi andiamo a disturbare la nonna più sprint d'Italia",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 11500,
+      "hook": "Ehi bellissima, posso disturbarti? Dimmi",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 4421,
+      "hook": "Ciao sono Vanessa, mi alleno in ptroom da oltre un anno",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 4245,
+      "hook": "Ciao sono Luca, sono in ptroom da 5 mesi ed è un traguardo davvero importante",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 4262,
+      "hook": "Ciao sono Federica e mi alleno in ptroom da quasi 3 anni",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 4120,
+      "hook": "Ciao mi chiamo Chiara e frequento ptroom da un annetto",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 3939,
+      "hook": "A settembre tutti cominciano ad allenarsi e quasi tutti commettono lo stesso errore",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 4839,
+      "hook": "Il pilates non serve solo a tonificare, serve a farti stare meglio, vivere meglio e muoverti meglio",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 3145,
+      "hook": "Pilates e Yoga in serra. Ptroom",
+      "tipo": "schermo",
+      "gruppo": "sviluppo"
+    },
+    {
+      "account": "@ptroom_training",
+      "follower": 9716,
+      "mediana": 7041,
+      "visualizzazioni": 1807,
+      "hook": "Ciao sono Martina. Ho scoperto ptroom navigando sui social",
+      "tipo": "detto",
+      "gruppo": "sviluppo"
+    }
   ],
   "scarsi": [
-    "Ciao ragazzi, oggi vi parlo di come curare la barba.",
-    "In questo video vi mostro il nostro salone.",
-    "Oggi vi parlo di un argomento molto importante per tutti.",
-    "La bellezza è un viaggio che inizia da dentro.",
-    "Benvenuti nel nostro ristorante, dove la tradizione incontra l'innovazione.",
-    "Volevo condividere con voi alcune riflessioni sul mondo dei capelli e su quanto sia importante prendersi cura di sé ogni giorno.",
-    "Il nostro team di professionisti è sempre a vostra disposizione.",
-    "Qualità, passione e professionalità al vostro servizio.",
-    "Un altro bellissimo lavoro uscito dal nostro salone.",
-    "Che ne pensate di questo taglio?"
+    "Siamo il miglior ristorante della città senza ombra di dubbio",
+    "Vi facciamo un taglio che difficilmente dimenticherete",
+    "Siamo un'eccellenza di relax e trattamenti specifici per i tuoi momenti di benessere",
+    "Vieni con noi che vi raccontiamo come lavoriamo ogni giorno per preparare la vostra esperienza",
+    "Volevo raccontare a tutti voi gli errori più comuni di un parrucchiere",
+    "Ciao a tutti, oggi voglio raccontarvi come realizzare la vostra skin care",
+    "Ti raccontiamo come è nata la storia che ci porta a sfamare la gente da 3 anni",
+    "Ecco il fiore all'occhiello del nostro menù e che piace proprio a tutti",
+    "Vieni in palestra da noi che ti garantiamo gli ambiti risultati che tanto vuoi ottenere per l'estate",
+    "In questo video vi voglio portare dentro il nostro negozio",
+    "Dentro da noi puoi trovare il giusto mix di tradizione e materia prima",
+    "Se non ti affidi ai nostri professionisti dell'estetica con regolarità è inutile che tu venga"
   ]
 }

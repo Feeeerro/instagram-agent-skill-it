@@ -12,7 +12,8 @@ riconoscono solo l'inglese (un buon hook italiano prendeva 50,6 su 100, lo
 stesso in inglese 80,8).
 
 Una skill scrive i Reel partendo da 26 formati di hook in italiano parlato e
-valuta l'hook prima che tu sprechi una ripresa. Una va a vedere cosa funziona
+controlla l'hook per gli errori evidenti (saluti, preamboli, niente di
+concreto) prima che tu sprechi una ripresa. Una va a vedere cosa funziona
 nella tua nicchia. Una scrive la caption e ti fa vedere cosa mostra il feed
 prima del "... altro". Una dà un voto al profilo. Una pianifica la settimana. E
 una è l'humanizer, con un lessico italiano: toglie "è fondamentale", "in un
@@ -90,6 +91,7 @@ tuo computer, sul tuo testo. Gli output qui sotto sono copiati dagli script.
 
 ```bash
 python3 hookscore.py hook.txt                # classifica le opzioni
+python3 hookscore.py hook.txt --schermo      # hook solo scritti a schermo
 python3 beats.py script.txt --target 30      # mettilo a tempo prima di girare
 python3 beats.py script.txt --calibra 28     # calcola la tua velocità di lettura
 ```
@@ -101,21 +103,34 @@ CLASSIFICA HOOK
         più debole: ADDRESS (70)
     81.4 FORTE   Nessun barbiere te lo dice: la sfumatura dura tre settimane.
         più debole: STAKES (70)
-    22.2 DEBOLE  Non scorrere se vuoi un taglio perfetto 🔥
-        più debole: SPECIFICITY (15)
-        bloccante: Apre con "non scorrere". Chiedere attenzione dimostra che non te la sei guadagnata.
-        bloccante: Emoji nell'hook. A schermo, a dimensione da hook, c'è spazio per le parole o per un'emoji, non per entrambe.
     13.2 SCARTA  Ciao ragazzi, oggi vi parlo di come curare la barba
         più debole: FRONTLOAD (0)
         bloccante: Saluto o preambolo ("Ciao ragazzi", "Oggi vi parlo di", "In questo video"). Scartalo: parti dalla frase a cui arriveresti al sesto secondo.
+     7.8 DEBOLE  Non scorrere se vuoi un taglio perfetto 🔥
+        più debole: SPECIFICITY (15)
+        bloccante: Apre con "non scorrere". Chiedere attenzione dimostra che non te la sei guadagnata.
+        bloccante: Emoji nell'hook. A schermo, a dimensione da hook, c'è spazio per le parole o per un'emoji, non per entrambe.
+
+Il punteggio trova gli errori evidenti, non prevede le visualizzazioni.
+Scarta i SCARTA e sistema i bloccanti; tra gli altri scegli tu.
 ```
+
+**Cosa misura e cosa no.** Provato su 160 hook veri di attività locali
+italiane (vedi [Risultati dei test](#risultati-dei-test)): riconosce saluti,
+preamboli e frasi senza niente di concreto, ma **non sa dire quale reel farà
+più visualizzazioni**. Su quello è una moneta, come l'originale inglese.
 
 Cosa cambia rispetto all'originale:
 
-- **Le cinque proprietà leggono l'italiano**: parole di tensione (non, senza,
-  mai, perso, sbagliato, invece, colpa), numeri anche in lettere ("trenta",
-  "duemila", "vent'anni"), €/euro, giorni e mesi, la seconda persona anche nei
-  verbi (hai, devi, lavarti) e non solo nei pronomi.
+- **Le cinque proprietà leggono l'italiano**: parole di tensione (senza, mai,
+  perso, sbagliato, errore, colpa), una negazione o una domanda rivolta a chi
+  guarda ("non ti vergogni…?"), numeri anche in lettere ("trenta", "duemila",
+  "vent'anni"), €/euro, giorni e mesi, la seconda persona anche nei verbi (hai,
+  devi, lavarti) e non solo nei pronomi. Congiunzioni come "ma", "però", "non",
+  "solo" non contano come tensione: sugli hook veri misuravano solo la
+  lunghezza della frase.
+- **La penalità per i testi lunghi (oltre 60 caratteri) vale solo per gli hook
+  scritti a schermo** (`--schermo`), non per quelli detti a voce.
 - **"Ciao ragazzi", "Oggi vi parlo di" e "In questo video" danno SCARTA**: il
   punteggio non supera 25 e l'hook non può essere FORTE.
 - **I 26 formati di `hooks.json` sono riscritti per l'italiano parlato.**
@@ -253,40 +268,76 @@ usano solo la libreria standard.
 
 | cosa | risultato |
 | --- | --- |
-| hookscore: AUC hook buoni contro scarsi (20 + 10) | **0,97** |
-| stesso corpus, script originale inglese | 0,83 |
-| hook scarsi sotto la mediana dei buoni | 10/10 |
+| hookscore: successi contro flop dello stesso account (sviluppo, 6 account) | 0,60 (originale: 0,55) |
+| hookscore: hook veri contro scritti male (sviluppo, 96 + 12) | 0,67 (originale: 0,71) |
+| hook scritti male sotto la mediana dei veri (sviluppo) | 10/12 |
 | hook di riferimento "Abbiamo venduto 200 zaini in 3 giorni senza fare pubblicità" | 80,8 FORTE (originale: 50,6) |
 | formati di hook riconosciuti su 52 varianti parlate diverse dagli esempi | 52/52 (50/52 al primo giro) |
 | humanizer: testi AI con punteggio più alto dopo humanize.py | 10/10 |
 | humanizer: punteggio medio AI / dopo humanize.py / riscritto a mano | 17,5 / 35,5 / 74,0 |
 | humanizer: riscritture a mano con verdetto PASS | 4/10 (le altre REVIEW) |
 | caption: richieste e parola chiave esatte su 10 caption | 10/10 (originale: 1/10) |
-| controlli totali | 401/401 |
+| controlli totali | 402/402 |
 
 L'AUC si legge come nell'originale: la probabilità che un hook buono preso a
 caso prenda più di uno scarso. 0,50 è una moneta, 1,00 è separazione perfetta.
+Nei test le AUC sono misure, non interruttori: se la versione italiana fa
+peggio dell'originale il test stampa un AVVISO, ma fallisce solo se sbaglia un
+controllo di comportamento (un preambolo non scartato, l'hook di riferimento
+sotto 70).
+
+### hookscore sugli hook veri
+
+Gli hook di `tests/corpus/hook.json` sono **160 frasi d'apertura vere**,
+trascritte a mano da reel pubblici di **10 account italiani di attività
+locali** (barbieri, ristoranti, pizzeria, parrucchiere, estetica, spa,
+palestra, coach). Per ogni account, tra gli ultimi 30 reel non fissati e non in
+collaborazione, gli 8 con più visualizzazioni e gli 8 con meno. Gli **hook
+scritti male** (12) li ha scritti il proprietario del progetto senza guardare
+lo script.
+
+Gli account sono divisi in due gruppi: **sviluppo** (6), su cui si sono
+corrette le regole, e **verifica** (4), guardato una volta sola a regole
+finite. La colonna sviluppo esce da `python tests/test_hook.py` (e da
+`run_all.py`), la colonna verifica da `python tests/test_hook.py --verifica`,
+la colonna tutti da `python tests/test_hook.py --tutti`.
+
+| | sviluppo (6 account) | verifica (4 account) | tutti (10) |
+| --- | --- | --- | --- |
+| successi contro flop, versione italiana | 0,60 | **0,43** | 0,53 |
+| successi contro flop, script originale | 0,55 | 0,43 | 0,50 |
+| hook veri contro scritti male, versione italiana | 0,67 | 0,61 | 0,65 |
+| hook veri contro scritti male, script originale | 0,71 | 0,68 | 0,70 |
+| hook veri riconosciuti in uno dei 26 formati | 17% | 25% | 20% |
 
 **Come leggere questi numeri, onestamente:**
 
-- **Il corpus l'ho scritto io, insieme agli script.** 20 hook buoni, 10 scarsi,
-  10 caption, 10 testi "da AI" con la loro riscrittura a mano: tutti di
-  fantasia, nessuno preso da account reali. Misurano quanto le regole
-  funzionano sui miei esempi, non su Instagram.
-- **0,97 non è confrontabile con lo 0,83 dell'autore originale.** Lui ha usato
-  74 hook veri trascritti; i miei hook scarsi sono scarsi in modo evidente. Il
-  numero dice che lo script riconosce saluti, frasi vuote e slogan. Non dice
-  quale di due hook decenti farà più visualizzazioni: l'autore originale ha
-  misurato che su quello il suo script era vicino a una moneta (AUC 0,56), e non
-  c'è motivo di pensare che questa versione faccia meglio.
+- **Non prevede quale reel andrà meglio.** Sugli account della verifica la
+  versione italiana fa 0,43 nei successi contro flop, come l'originale; su
+  tutti i 10 account 0,53. Con così pochi account l'incertezza è grande
+  (intervallo al 95%, ricampionando gli account: da 0,37 a 0,68 su tutti e
+  10): è una moneta. Lo 0,60 del gruppo sviluppo non si è ripetuto su account
+  nuovi. Lo stesso aveva misurato l'autore originale sui suoi hook inglesi
+  (0,56).
+- **Distingue un hook vero da uno scritto male, ma meno dell'originale** (0,65
+  contro 0,70 sugli stessi hook). L'autore originale riportava 0,83 sui suoi 74
+  hook inglesi: dati diversi, non confrontabili alla pari.
+- **Il parlato vero è diverso dagli esempi dei formati.** Solo un hook vero su
+  cinque corrisponde a uno dei 26 formati (l'autore, in inglese: 49%).
+- **Gli altri corpus (humanizer, caption) li ho scritti io, insieme agli
+  script.** 10 caption e 10 testi "da AI" con la loro riscrittura a mano, di
+  fantasia: misurano quanto le regole funzionano sui miei esempi, non su
+  Instagram.
 - **Alcune regole sono state corrette dopo aver visto gli errori**: due regex
-  dei formati (vent'anni, dal primo gennaio) e due criteri di VOICE (via
-  "nostro/vostro" e gli imperativi da volantino come "Prenota ora"). Quei
-  risultati sono in parte misurati sugli stessi dati usati per correggere.
+  dei formati (vent'anni, dal primo gennaio), due criteri di VOICE (via
+  "nostro/vostro" e gli imperativi da volantino come "Prenota ora") e, sul
+  gruppo sviluppo, le parole di tensione e la penalità di lunghezza di
+  hookscore. Il gruppo verifica serve proprio a misurare senza questo vantaggio.
 - **La velocità di lettura è una conversione, non una misura.** Vedi sopra.
 
-Un test su caption e hook veri dell'attività (pubblicati, con le loro
-visualizzazioni) sarebbe la prova che manca.
+La prova che manca è sugli account dell'attività stessa: confrontare il
+punteggio con quante persone restano a guardare nei primi secondi, un dato che
+Instagram mostra solo al proprietario dell'account.
 
 ## Limiti noti
 
@@ -306,6 +357,13 @@ visualizzazioni) sarebbe la prova che manca.
 - **Le regex dei formati sono italiane.** Gli hook in inglese raccolti con
   `/ig-viral` di solito restano "non classificato".
 - **Dialetto e parlato regionale** non sono nel lessico né nei controlli VOICE.
+- **hookscore non prevede le visualizzazioni** (vedi sopra). Usalo per
+  scartare saluti e preamboli e per trovare hook senza niente di concreto, non
+  per scegliere tra due hook decenti.
+- **Un saluto in apertura viene scartato anche quando è una presentazione**
+  ("Ciao, sono Martina e mi alleno qui da un anno"). È voluto: sugli hook veri
+  raccolti, le cinque testimonianze aperte così erano tutte tra i reel con meno
+  visualizzazioni del loro account.
 - **Stessi nomi di comando dell'originale.** Se installi sia questa versione
   sia quella inglese, le skill `ig-*` si sovrascrivono: tienine una sola.
 

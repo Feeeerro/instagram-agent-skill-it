@@ -22,6 +22,7 @@ giudicare l'hook a occhio e non tirare a indovinare la durata.
 ```bash
 python3 hookscore.py hook.txt              # classifica le opzioni di hook
 python3 hookscore.py --hook "una frase"    # valuta un hook solo
+python3 hookscore.py hook.txt --schermo    # hook solo scritti a schermo, non detti
 python3 beats.py script.txt --target 30    # scaletta con i tempi prima di girare
 python3 beats.py script.txt --calibra 28   # hai cronometrato lo script: la tua velocità
 ```
@@ -73,11 +74,15 @@ formati che le stanno davvero bene e scrivi per ognuno la frase detta e quella
 a schermo. Formati diversi, non tre riscritture dello stesso.
 
 **2. Valutali.** Metti le tre frasi dette in un file, una per riga, e lancia
-`hookscore.py`. Mostra la classifica all'utente. Se il primo è sotto 50, l'hook
-ancora non c'è e nessuna limatura lo sistema. Se uno prende **SCARTA** ("Ciao
-ragazzi", "Oggi vi parlo di", "In questo video"), buttalo e basta.
+`hookscore.py`. Mostra la classifica all'utente. Se uno prende **SCARTA** ("Ciao
+ragazzi", "Oggi vi parlo di", "In questo video"), buttalo e basta; se ha un
+bloccante, sistemalo. Tra quelli che restano il punteggio **non dice quale
+farà più visualizzazioni**: provato su 160 hook veri di attività locali, su
+quello è una moneta. Diglielo, e lascia scegliere all'utente quello che suona
+più suo, indicando la proprietà più debole di ognuno come spunto per
+migliorarlo.
 
-**3. Scrivi lo script** sull'hook vincente. Italiano parlato, come parla
+**3. Scrivi lo script** sull'hook scelto. Italiano parlato, come parla
 davvero l'utente: frasi corte, elisioni ("c'è", "l'ho fatto"), il tu o il voi
 che usa con i clienti, intercalari se li usa. Nessuna frase che dovrebbe
 provare prima di dirla.
