@@ -98,18 +98,50 @@ STOP = {"a", "di", "da", "in", "con", "su", "per", "il", "lo", "la", "i", "gli",
 
 
 def norm(text):
-    """minuscole, senza accenti, apostrofo = spazio."""
+    """Normalizza un testo per confrontare le parole chiave.
+
+    Mette tutto in minuscolo, toglie gli accenti e trasforma l'apostrofo in
+    spazio, così "Città" trova "citta" e "dell'Aquila" trova "aquila".
+
+    Parametri:
+        text: il testo.
+
+    Restituisce:
+        il testo normalizzato.
+    """
     t = unicodedata.normalize("NFD", text.lower().replace("’", "'").replace("'", " "))
     return "".join(c for c in t if unicodedata.category(c) != "Mn")
 
 
 def stem(w):
+    """Toglie l'ultima lettera alle parole di più di 4 lettere.
+
+    Basta per ignorare le desinenze più comuni (barbiere/barbieri,
+    taglio/tagli) quando si cerca una parola chiave.
+
+    Parametri:
+        w: la parola, già normalizzata con norm.
+
+    Restituisce:
+        la radice.
+    """
     return w[:-1] if len(w) > 4 else w
 
 
 def find_keyword(term, text):
-    """La parola chiave c'è? Stesso ordine, desinenze libere, al massimo 3
-    parolette in mezzo. Ritorna la posizione in caratteri o None."""
+    """Cerca una parola chiave nella caption, con un po' di tolleranza.
+
+    Le parole della chiave devono comparire nello stesso ordine, con le
+    desinenze libere e al massimo 3 parolette in mezzo; articoli e preposizioni
+    della chiave si ignorano. Così "barbiere chieti" trova "barbiere a Chieti".
+
+    Parametri:
+        term: la parola chiave, anche di più parole.
+        text: la caption.
+
+    Restituisce:
+        la posizione in caratteri dove inizia, oppure None se non c'è.
+    """
     want = [stem(w) for w in re.findall(r"\w+", norm(term)) if w not in STOP]
     if not want:
         return None
@@ -130,8 +162,22 @@ def find_keyword(term, text):
 
 
 def find_asks(text):
-    """Le call to action, una per tipo. Una richiesta già presa come
-    "commenta PAROLA" non conta una seconda volta come "scrivimi"."""
+    """Trova le call to action della caption, una per tipo.
+
+    Prova i modelli di ASKS (commenta PAROLA, scrivimi, salva, condividi o
+    tagga, prenota, link in bio, chiama, vieni in negozio, segui, rispondi a
+    una domanda, scorri). Un pezzo di testo già preso da un tipo non conta una
+    seconda volta per un altro ("Commenta ZAINO" non vale anche come
+    "scrivimi"). Se la parola chiave va scritta in privato, il tipo diventa
+    "parola chiave in privato".
+
+    Parametri:
+        text: la caption.
+
+    Restituisce:
+        una coppia (lista dei tipi di richiesta trovati, nell'ordine;
+        parola chiave da commentare oppure None).
+    """
     found, spans, keyword = [], [], None
     for pattern, name in ASKS:
         for m in pattern.finditer(text):
@@ -149,12 +195,36 @@ def find_asks(text):
 
 
 def visible_window(text, cut):
-    """Cosa mostra il feed. Instagram taglia anche a metà parola, e così fa questo."""
+    """Ritaglia la parte di caption che si vede nel feed.
+
+    Instagram taglia anche a metà parola, e così fa questa funzione.
+
+    Parametri:
+        text: la caption.
+        cut: quanti caratteri si vedono prima di "... altro".
+
+    Restituisce:
+        il testo visibile.
+    """
     flat = text.strip()
     return flat if len(flat) <= cut else flat[:cut]
 
 
 def render_box(window, truncated, out=sys.stdout, width=52):
+    """Stampa in un riquadro la parte di caption visibile nel feed.
+
+    Va a capo ogni width caratteri, mostra al massimo 8 righe e in fondo scrive
+    "... altro" se la caption è tagliata.
+
+    Parametri:
+        window: il testo visibile (da visible_window).
+        truncated: True se la caption è più lunga della parte visibile.
+        out: dove stampare (di default lo schermo).
+        width: larghezza del riquadro in caratteri (di default 52).
+
+    Restituisce:
+        niente.
+    """
     print("\n  COSA SI VEDE NEL FEED", file=out)
     print("  +" + "-" * (width + 2) + "+", file=out)
     lines = []
@@ -167,6 +237,26 @@ def render_box(window, truncated, out=sys.stdout, width=52):
 
 
 def analyse(text, cut=TRUNCATE, keywords=None):
+    """Controlla una caption e dà il verdetto.
+
+    I controlli, ognuno con stato OK, AVVISO o ERRORE: LUNGHEZZA (2.200
+    caratteri al massimo), PRIMA RIGA (non vuota, non un hashtag o un saluto,
+    non tagliata a metà), HOOK CONCRETO (numeri, nomi o giorni nella parte
+    visibile), HASHTAG (al massimo 5, niente generici), POSIZIONE TAG (sotto il
+    taglio), LINK (nelle caption non si cliccano), UNA RICHIESTA (una sola call
+    to action), EMOJI (non più di 4 ogni 100 caratteri) e, se indicate, PAROLE
+    CHIAVE. Il verdetto è CORREGGI se c'è un errore, RIVEDI se c'è un avviso,
+    altrimenti PRONTA.
+
+    Parametri:
+        text: la caption.
+        cut: quanti caratteri si vedono nel feed (di default 125).
+        keywords: lista di parole chiave da cercare, oppure None.
+
+    Restituisce:
+        un dizionario con caratteri, parte visibile, hashtag, menzioni, link,
+        emoji, richieste, parola chiave, la lista dei controlli e il verdetto.
+    """
     text = text.rstrip()
     stripped = text.strip()
     chars = len(stripped)
@@ -185,6 +275,16 @@ def analyse(text, cut=TRUNCATE, keywords=None):
     checks = []
 
     def add(name, status, detail):
+        """Aggiunge un controllo all'elenco dei risultati.
+
+        Parametri:
+            name: il nome del controllo (per esempio "HASHTAG").
+            status: "OK", "AVVISO" o "ERRORE".
+            detail: la spiegazione da mostrare.
+
+        Restituisce:
+            niente.
+        """
         checks.append({"check": name, "status": status, "detail": detail})
 
     add("LUNGHEZZA", "ERRORE" if chars > LIMIT else "OK",
@@ -274,6 +374,18 @@ def analyse(text, cut=TRUNCATE, keywords=None):
 
 
 def render(a, out=sys.stdout):
+    """Stampa il controllo della caption in forma leggibile.
+
+    Il titolo con caratteri, hashtag e richieste, il riquadro di cosa si vede
+    nel feed, una riga per controllo e il verdetto.
+
+    Parametri:
+        a: il dizionario restituito da analyse.
+        out: dove stampare (di default lo schermo).
+
+    Restituisce:
+        niente.
+    """
     head = (f"CONTROLLO CAPTION  ·  {a['characters']} / {a['limit']} caratteri  ·  "
             f"{len(a['hashtags'])} hashtag  ·  {len(a['asks'])} richiest" + ("a" if len(a['asks']) == 1 else "e"))
     print("\n" + head, file=out)
@@ -287,6 +399,19 @@ def render(a, out=sys.stdout):
 
 
 def main():
+    """Punto d'ingresso da riga di comando.
+
+    Legge la caption da un file o dallo standard input, la controlla e stampa il
+    risultato, o il JSON con --json. --truncate cambia quanti caratteri si
+    vedono nel feed, --keywords indica le parole chiave da cercare, separate da
+    virgola.
+
+    Parametri:
+        nessuno (legge sys.argv).
+
+    Restituisce:
+        niente: esce con 0 se il verdetto è PRONTA, con 1 se no.
+    """
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stdin.reconfigure(encoding="utf-8")

@@ -106,26 +106,79 @@ PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b", re.MULTIL
 
 
 def clamp(n):
+    """Tiene un punteggio tra 0 e 100.
+
+    Parametri:
+        n: il punteggio calcolato, anche fuori scala.
+
+    Restituisce:
+        n riportato nell'intervallo 0-100.
+    """
     return max(0.0, min(100.0, n))
 
 
 def scale(value, human, machine):
-    """Porta value su 0-100, dove `human` -> 100 e `machine` -> 0."""
+    """Trasforma una misura in un punteggio da 0 a 100.
+
+    Il valore tipico di un testo umano vale 100, quello tipico di un testo da
+    macchina vale 0, e in mezzo si va in proporzione. Funziona in tutte e due le
+    direzioni: per la variazione delle frasi "umano" è il valore alto, per la
+    densità di frasi fatte è il valore basso.
+
+    Parametri:
+        value: la misura del testo (per esempio frasi fatte ogni 100 parole).
+        human: il valore che corrisponde a un testo umano (punteggio 100).
+        machine: il valore che corrisponde a un testo da macchina (punteggio 0).
+
+    Restituisce:
+        il punteggio 0-100; 50 se human e machine coincidono.
+    """
     if human == machine:
         return 50.0
     return clamp((value - machine) / (human - machine) * 100)
 
 
 def sentences(text):
+    """Divide un testo in frasi, scartando i pezzi troppo corti.
+
+    Una frase finisce con . ! ? o con un a capo. I pezzi di due parole o meno
+    ("Ciao!", "Sabato.") non contano: falserebbero la variazione delle lunghezze.
+
+    Parametri:
+        text: il testo.
+
+    Restituisce:
+        la lista delle frasi con più di due parole.
+    """
     return [s.strip() for s in SENT_RE.findall(text) if len(s.split()) > 2]
 
 
 def words(text):
+    """Divide un testo in parole, apostrofi compresi (c'è, l'ho, po').
+
+    Parametri:
+        text: il testo.
+
+    Restituisce:
+        la lista delle parole.
+    """
     return WORD_RE.findall(text)
 
 
 def check_burstiness(text):
-    """Le persone variano molto la lunghezza delle frasi. I modelli scrivono pari."""
+    """Controllo BURSTINESS: quanto varia la lunghezza delle frasi.
+
+    Le persone alternano frasi brevi e lunghe, i modelli scrivono frasi tutte
+    simili. Misura il coefficiente di variazione delle lunghezze (deviazione
+    standard diviso media): 0,70 o più vale 100, 0,22 o meno vale 0.
+    Servono almeno 4 frasi.
+
+    Parametri:
+        text: il testo da controllare.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione); 50 se il testo è troppo corto.
+    """
     lens = [len(s.split()) for s in sentences(text)]
     if len(lens) < 4:
         return 50.0, "troppo corto per giudicare"
@@ -136,7 +189,20 @@ def check_burstiness(text):
 
 
 def check_specificity(text):
-    """Numeri (anche in lettere), prezzi, nomi, giorni. Lo slop è astratto."""
+    """Controllo SPECIFICITY: quanti elementi concreti ci sono.
+
+    Conta numeri (anche in lettere), prezzi ed euro, giorni e mesi, nomi propri,
+    e li rapporta a 100 parole: 6 o più ogni 100 parole vale 100, 0,5 o meno
+    vale 0. Le frasi fatte sono astratte, chi scrive davvero cita cose precise.
+    Servono almeno 25 parole.
+
+    Parametri:
+        text: il testo da controllare.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con i conteggi); 50 se il
+        testo è troppo corto.
+    """
     w = words(text)
     if len(w) < 25:
         return 50.0, "troppo corto per giudicare"
@@ -153,12 +219,36 @@ def check_specificity(text):
 
 
 def _count_entry(entry):
-    """Regex di conteggio: solo la voce, senza allargarla alla frase."""
+    """Costruisce la regex per contare una voce del lessico.
+
+    Usa la stessa phrase_regex di humanize.py, ma solo per la voce cercata,
+    senza allargarla al resto della frase come fa la sostituzione.
+
+    Parametri:
+        entry: una voce del lessico slop.json, con almeno la chiave "find".
+
+    Restituisce:
+        la regex compilata.
+    """
     return phrase_regex({"find": entry["find"], "replace": "x"})
 
 
 def check_slop(text, lex):
-    """Densità di frasi fatte rispetto al lessico."""
+    """Controllo SLOP DENSITY: quante frasi fatte del lessico ci sono.
+
+    Cerca le parole e le frasi di slop.json, dalle più lunghe alle più corte, e
+    conta ogni occorrenza una volta sola ("è fondamentale" non conta anche come
+    "fondamentale"). Nessuna frase fatta vale 100, 4 o più ogni 100 parole
+    valgono 0.
+
+    Parametri:
+        text: il testo da controllare.
+        lex: il lessico caricato da slop.json (chiavi "words" e "phrases").
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con le prime frasi trovate);
+        50 se il testo è vuoto.
+    """
     w = words(text)
     if not w:
         return 50.0, "vuoto"
@@ -182,7 +272,18 @@ def check_slop(text, lex):
 
 
 def check_fingerprint(text):
-    """Caratteri che la tastiera del telefono non produce."""
+    """Controllo FINGERPRINT: caratteri che una tastiera di telefono non produce.
+
+    Conta caratteri invisibili (pesano 4), trattini lunghi (pesano 2),
+    virgolette curve, puntini di sospensione come carattere unico e spazi
+    indivisibili, ogni 1.000 caratteri: nessuno vale 100, 12 o più valgono 0.
+
+    Parametri:
+        text: il testo da controllare.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con i conteggi).
+    """
     invisible = sum(1 for c in text if unicodedata.category(c) == "Cf")
     em = text.count("—")
     curly = sum(text.count(c) for c in "‘’“”")
@@ -197,15 +298,26 @@ def check_fingerprint(text):
 
 
 def check_voice(text, lex):
-    """Italiano parlato: elisioni, persona, intercalari, imperativi, strutture.
+    """Controllo VOICE: il testo suona come italiano parlato?
 
-    Niente contrazioni: in italiano non esistono. Si guarda invece a
-      - elisioni e troncamenti (c'è, l'ho, dell', po');
-      - prima e seconda persona: pronomi + verbi coniugati (l'italiano omette
-        il soggetto, quindi "ho tagliato" vale quanto "io");
-      - intercalari colloquiali (tipo, cioè, dai, insomma) e imperativi
-        informali (passa, scrivimi, fidati);
-      - le strutture del lessico, che tolgono punti.
+    Niente contrazioni, che in italiano non esistono. Si guarda invece a:
+      - elisioni e troncamenti (c'è, l'ho, dell', po'), peso 15%;
+      - prima e seconda persona, pronomi e verbi coniugati (l'italiano omette
+        il soggetto, quindi "ho tagliato" vale quanto "io"), peso 30%;
+      - intercalari colloquiali (tipo, cioè, dai) e imperativi informali
+        (passa, scrivimi, fidati), peso 25%;
+      - le strutture tipiche da AI del lessico ("non solo... ma anche",
+        domande retoriche...), che tolgono 22 punti l'una, peso 30%.
+    Un elenco puntato di 3 o più voci tutte lunghe uguali toglie altri 12 punti.
+    Servono almeno 25 parole.
+
+    Parametri:
+        text: il testo da controllare.
+        lex: il lessico caricato da slop.json (chiave "structures").
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con le misure e le strutture
+        trovate); 50 se il testo è troppo corto.
     """
     w = words(text)
     if len(w) < 25:
@@ -244,6 +356,20 @@ CHECKS = ["BURSTINESS", "SPECIFICITY", "SLOP DENSITY", "FINGERPRINT", "VOICE"]
 
 
 def run(text, lex):
+    """Fa tutti e cinque i controlli su un testo e dà il verdetto.
+
+    Il punteggio finale è 0,6 x la media dei cinque + 0,4 x il più basso: a un
+    detector basta un segnale. Il verdetto è PASS (almeno 70 e nessun controllo
+    sotto 55), REVIEW (almeno 50) o FLAGGED.
+
+    Parametri:
+        text: il testo da controllare.
+        lex: il lessico caricato da slop.json.
+
+    Restituisce:
+        una terna (risultati dei cinque controlli come dizionario nome ->
+        (punteggio, spiegazione), punteggio finale, verdetto).
+    """
     results = {}
     results["BURSTINESS"] = check_burstiness(text)
     results["SPECIFICITY"] = check_specificity(text)
@@ -259,11 +385,37 @@ def run(text, lex):
 
 
 def bar(score, width=24):
+    """Disegna una barra di testo proporzionale a un punteggio.
+
+    Parametri:
+        score: il punteggio 0-100.
+        width: quanti caratteri è lunga la barra piena (di default 24).
+
+    Restituisce:
+        una stringa di "#" (parte piena) e "." (parte vuota).
+    """
     filled = round(score / 100 * width)
     return "#" * filled + "." * (width - filled)
 
 
 def render(results, overall, verdict, label=None, out=sys.stdout):
+    """Stampa il pannello dei cinque controlli per un testo.
+
+    Una riga per controllo con barra, punteggio e spiegazione, poi il punteggio
+    finale con il verdetto e, se non è PASS, il segnale più debole da cui
+    partire.
+
+    Parametri:
+        results: i risultati dei cinque controlli (dal primo valore di run).
+        overall: il punteggio finale.
+        verdict: il verdetto (PASS, REVIEW, FLAGGED).
+        label: un'etichetta da mettere nel titolo (il nome del file nel
+            confronto), oppure None.
+        out: dove stampare (di default lo schermo).
+
+    Restituisce:
+        niente.
+    """
     title = "PANNELLO RILEVAMENTO AI" + (f"  -  {label}" if label else "")
     print("\n" + title, file=out)
     print("=" * max(len(title), 62), file=out)
@@ -280,6 +432,19 @@ def render(results, overall, verdict, label=None, out=sys.stdout):
 
 
 def main():
+    """Punto d'ingresso da riga di comando.
+
+    Legge una bozza da un file o dallo standard input e stampa il pannello, o il
+    JSON con --json. Se si passano due file, li controlla tutti e due e mostra
+    la differenza di punteggio tra prima e dopo. --lexicon permette di usare un
+    altro lessico.
+
+    Parametri:
+        nessuno (legge sys.argv).
+
+    Restituisce:
+        niente: esce con 0 se l'ultima bozza controllata è PASS, con 1 se no.
+    """
     ap = argparse.ArgumentParser(description="Quanto sembra scritta da una macchina una bozza.")
     ap.add_argument("input", nargs="?", default="-", help="file, oppure - per stdin")
     ap.add_argument("compare", nargs="?", help="secondo file, per mostrare prima/dopo")

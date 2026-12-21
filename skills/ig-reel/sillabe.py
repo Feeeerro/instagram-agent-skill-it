@@ -42,7 +42,20 @@ _TENS = ["", "", "venti", "trenta", "quaranta", "cinquanta", "sessanta", "settan
 
 
 def number_words(n):
-    """Intero -> come si dice in italiano. Basta per prezzi, orari, quantità."""
+    """Scrive un numero intero in lettere, come si dice in italiano.
+
+    Serve a contare le sillabe dei numeri: "200" scritto è una parola, detto è
+    "duecento", quattro sillabe. Copre quanto basta per prezzi, orari e quantità,
+    fino ai milioni. Si chiama da sola per le parti del numero (centinaia,
+    migliaia).
+
+    Parametri:
+        n: intero da 0 in su.
+
+    Restituisce:
+        la stringa in lettere, per esempio 21 -> "ventuno", 1500 ->
+        "millecinquecento".
+    """
     if n < 20:
         return _UNITS[n]
     if n < 100:
@@ -64,7 +77,19 @@ def number_words(n):
 
 
 def spell_number(token):
-    """'2.000' -> duemila; '9:30' -> nove e trenta; '1,20' -> uno e venti."""
+    """Legge ad alta voce un numero così come compare nel testo.
+
+    Riconosce i formati che si trovano in un hook o in uno script: orari
+    ("9:30" -> "nove e trenta"), migliaia con il punto ("2.000" -> "duemila"),
+    decimali ("1,20" -> "uno e venti") e numeri di telefono, che si leggono cifra
+    per cifra.
+
+    Parametri:
+        token: il numero com'è scritto, solo cifre e separatori (. , :).
+
+    Restituisce:
+        la stringa in lettere, parole separate da spazi.
+    """
     if ":" in token:                                  # orario
         parts = [p for p in token.split(":") if p]
         return " e ".join(number_words(int(p)) for p in parts if p.isdigit())
@@ -79,6 +104,20 @@ def spell_number(token):
 
 
 def word_syllables(word):
+    """Conta le sillabe di una sola parola italiana.
+
+    Ogni gruppo di vocali vale una sillaba per ogni vocale "forte" (a, e, o e le
+    accentate); i e u non accentate accanto a un'altra vocale fanno dittongo.
+    Prima toglie le lettere solo grafiche: la i di ci/gi/sci/gli davanti a vocale
+    ("ciao" 1) e la u di qu/gu ("quando" 2). È un'approssimazione: "mio" lo conta
+    1 invece di 2.
+
+    Parametri:
+        word: la parola, maiuscole e apostrofi ammessi.
+
+    Restituisce:
+        il numero di sillabe (almeno 1 se la parola ha lettere, 0 se non ne ha).
+    """
     w = word.lower().replace("’", "'")
     w = re.sub(r"[^a-zà-ÿ]", "", w)
     if not w:
@@ -96,6 +135,19 @@ def word_syllables(word):
 
 
 def tokens(text):
+    """Divide un testo nelle parole che si pronunciano davvero.
+
+    I simboli diventano parole ("€" -> "euro", "%" -> "per cento") e i numeri
+    vengono scritti in lettere con spell_number, così il conteggio delle sillabe
+    segue il parlato e non la scrittura. Se un numero non si riesce a leggere,
+    resta com'è.
+
+    Parametri:
+        text: il testo da dividere.
+
+    Restituisce:
+        la lista delle parole, nell'ordine in cui si dicono.
+    """
     out = []
     for t in WORD_RE.findall(text):
         if t == "€":
@@ -115,7 +167,17 @@ def tokens(text):
 
 
 def count(text):
-    """Sillabe totali del testo detto ad alta voce."""
+    """Conta le sillabe di un testo come verrebbe detto ad alta voce.
+
+    È la funzione che usano beats.py e hookscore.py: divide il testo con tokens e
+    somma le sillabe di ogni parola con word_syllables.
+
+    Parametri:
+        text: il testo (una frase, un hook, uno script).
+
+    Restituisce:
+        il totale delle sillabe.
+    """
     return sum(word_syllables(t) for t in tokens(text))
 
 

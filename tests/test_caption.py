@@ -18,6 +18,20 @@ cp = load_skill_module("ig-caption", "caption")
 
 
 def main():
+    """Controlla caption.py sulle call to action e sulle parole chiave.
+
+    Per ogni caption del corpus verifica che le richieste trovate siano
+    esattamente quelle attese e che la parola chiave sia giusta, poi le parole
+    chiave di --keywords. Aggiunge un caso singolo per ogni tipo di call to
+    action, alcune frasi in cui non deve trovarne nessuna e due verdetti
+    completi.
+
+    Parametri:
+        nessuno.
+
+    Restituisce:
+        True se tutti i controlli passano.
+    """
     c = Checker("ig-caption: call to action e parole chiave")
     data = load_corpus("caption.json")["caption"]
     exact = 0

@@ -21,18 +21,57 @@ LEX = hz.load_lexicon()
 
 
 def score(text):
+    """Punteggio "umano" di un testo secondo detect.py.
+
+    Parametri:
+        text: il testo.
+
+    Restituisce:
+        il punteggio finale 0-100.
+    """
     return dt.run(text, LEX)[1]
 
 
 def slop_hits(text):
+    """Quante frasi fatte del lessico trova detect.py in un testo.
+
+    Parametri:
+        text: il testo.
+
+    Restituisce:
+        il numero di frasi fatte trovate.
+    """
     return int(dt.check_slop(text, LEX)[1].split()[0])
 
 
 def structure_ids(text):
+    """Quali strutture da AI segnala humanize.py in un testo.
+
+    Parametri:
+        text: il testo.
+
+    Restituisce:
+        l'insieme degli id delle strutture trovate (per esempio "non-solo").
+    """
     return {f["id"] for f in hz.scan_structures(text, LEX)}
 
 
 def main():
+    """Controlla humanize.py e detect.py in due gruppi.
+
+    Primo gruppo: il lessico trova i casi che la versione inglese mancava, le
+    strutture vengono riconosciute, le frasi normali non fanno scattare niente
+    e humanize.py produce le riscritture attese. Secondo gruppo, sul corpus
+    testi_ai.json: humanize.py alza il punteggio di ogni testo da AI, la
+    riscrittura a mano batte la pulizia automatica e VOICE premia la versione
+    umana. Stampa la tabella dei punteggi.
+
+    Parametri:
+        nessuno.
+
+    Restituisce:
+        True se tutti i controlli passano.
+    """
     c = Checker("ig-human: lessico e strutture")
 
     # (1) I casi verificati sulla versione originale.

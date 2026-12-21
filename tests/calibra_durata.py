@@ -29,10 +29,33 @@ EN_WORD = re.compile(r"[A-Za-z0-9$%'’-]+")
 
 
 def en_words(text):
+    """Conta le parole di una frase inglese come faceva lo script originale.
+
+    Le cifre con la virgola delle migliaia ("2,000") restano una parola sola.
+
+    Parametri:
+        text: la frase inglese.
+
+    Restituisce:
+        la lista delle parole.
+    """
     return EN_WORD.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
 
 
 def main():
+    """Calcola le sillabe al secondo per l'italiano e stampa i passaggi.
+
+    Per ognuna delle 26 coppie di calibrazione_durata.json stima la durata della
+    frase inglese a 165 parole al minuto, conta le sillabe della traduzione
+    italiana e divide il totale delle sillabe per il totale dei secondi. Stampa
+    anche quanto si sbaglierebbe usando 165 parole al minuto sull'italiano.
+
+    Parametri:
+        nessuno.
+
+    Restituisce:
+        le sillabe al secondo calcolate.
+    """
     pairs = load_corpus("calibrazione_durata.json")["coppie"]
     en_secs = [len(en_words(p["en"])) / (165 / 60) for p in pairs]
     it_syll = [sil.count(p["it"]) for p in pairs]

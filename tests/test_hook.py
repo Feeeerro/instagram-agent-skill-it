@@ -44,7 +44,17 @@ ORIGINAL = os.path.join(ROOT, "tests", "originale", "hookscore.py")
 
 
 def original_scores(hooks):
-    """Punteggi dello script originale inglese, dalla copia in tests/originale/."""
+    """Punteggi dello script originale inglese sugli stessi hook.
+
+    Carica la copia in tests/originale/hookscore.py senza importarla come
+    modulo e chiama la sua run, per confrontare le due versioni sui dati.
+
+    Parametri:
+        hooks: la lista dei testi degli hook.
+
+    Restituisce:
+        la lista dei punteggi finali, nello stesso ordine.
+    """
     with open(ORIGINAL, encoding="utf-8") as fh:
         src = fh.read()
     ns = {"__name__": "hookscore_originale"}
@@ -53,17 +63,48 @@ def original_scores(hooks):
 
 
 def hook_text(entry):
+    """Restituisce il testo di un hook del corpus.
+
+    Nel corpus un hook può essere una stringa semplice (gli hook scritti male)
+    oppure un dizionario con account, visualizzazioni e così via (gli hook
+    veri).
+
+    Parametri:
+        entry: la stringa o il dizionario.
+
+    Restituisce:
+        il testo dell'hook.
+    """
     return entry if isinstance(entry, str) else entry["hook"]
 
 
 def is_screen(entry):
-    """True se l'hook era solo testo a schermo (tipo "schermo" nel corpus)."""
+    """Dice se un hook del corpus era solo testo a schermo.
+
+    Parametri:
+        entry: la stringa o il dizionario del corpus.
+
+    Restituisce:
+        True se è un dizionario con tipo "schermo".
+    """
     return isinstance(entry, dict) and entry.get("tipo") == "schermo"
 
 
 def warn_if_worse(name, ours, original, indent="  "):
-    """Stampa un avviso, senza far fallire il test, se la versione italiana
-    fa peggio dell'originale o non fa meglio di una moneta."""
+    """Stampa un avviso se la versione italiana va male, senza far fallire il test.
+
+    Avvisa se l'AUC italiana è sotto quella dell'originale, o se non è meglio
+    di una moneta (0,50 o meno).
+
+    Parametri:
+        name: il nome della misura, da mostrare nell'avviso.
+        ours: l'AUC della versione italiana.
+        original: l'AUC dello script originale sugli stessi dati.
+        indent: il rientro della riga stampata (di default due spazi).
+
+    Restituisce:
+        niente.
+    """
     if ours < original:
         print(f"{indent}AVVISO  {name}: la versione italiana ({ours:.2f}) fa peggio "
               f"dell'originale ({original:.2f})")
@@ -72,7 +113,20 @@ def warn_if_worse(name, ours, original, indent="  "):
 
 
 def pair_auc(per_account, key):
-    """AUC solo su coppie (successo, flop) dello stesso account."""
+    """AUC dei successi contro i flop, confrontando solo reel dello stesso account.
+
+    Per ogni account confronta ogni reel tra i più visti con ogni reel tra i
+    meno visti; un pareggio vale mezzo punto. Così le differenze tra account
+    grandi e piccoli non contano.
+
+    Parametri:
+        per_account: dizionario account -> (reel più visti, reel meno visti),
+            come lo restituisce hits_vs_flops.
+        key: funzione che dato un reel restituisce il suo punteggio.
+
+    Restituisce:
+        una coppia (AUC oppure None se non ci sono coppie, numero di coppie).
+    """
     wins, pairs = 0.0, 0
     for top, bottom in per_account.values():
         for a in top:
@@ -84,9 +138,22 @@ def pair_auc(per_account, key):
 
 
 def bootstrap_interval(per_account, key, rounds=2000, seed=42):
-    """Intervallo al 95% dell'AUC successi contro flop, ricampionando prima gli
-    account e poi i reel dentro ogni account. Seme fisso: stesso risultato a
-    ogni giro."""
+    """Intervallo al 95% dell'AUC successi contro flop.
+
+    Ripete il calcolo su campioni ricostruiti a caso: prima sceglie gli account
+    (con ripetizione), poi i reel dentro ogni account. Il 2,5% e il 97,5% dei
+    valori ottenuti sono i limiti dell'intervallo. Il seme è fisso, quindi il
+    risultato è lo stesso a ogni giro.
+
+    Parametri:
+        per_account: dizionario account -> (reel più visti, reel meno visti).
+        key: funzione che dato un reel restituisce il suo punteggio.
+        rounds: quanti campioni ricostruire (di default 2000).
+        seed: il seme del generatore casuale (di default 42).
+
+    Restituisce:
+        una coppia (limite basso, limite alto).
+    """
     rnd = random.Random(seed)
     accounts = sorted(per_account)
     values = []
@@ -101,8 +168,18 @@ def bootstrap_interval(per_account, key, rounds=2000, seed=42):
 
 
 def hits_vs_flops(entries):
-    """Per ogni account: metà dei reel con più visualizzazioni contro metà con
-    meno. Con un numero dispari, quello in mezzo resta fuori."""
+    """Divide i reel di ogni account in più visti e meno visti.
+
+    Ordina i reel di ogni account per visualizzazioni e prende la metà alta e
+    la metà bassa; con un numero dispari quello in mezzo resta fuori. Gli hook
+    senza account o visualizzazioni si saltano.
+
+    Parametri:
+        entries: gli hook del corpus (stringhe o dizionari).
+
+    Restituisce:
+        un dizionario account -> (reel più visti, reel meno visti).
+    """
     by_acc = {}
     for e in entries:
         if isinstance(e, dict) and e.get("account") and e.get("visualizzazioni") is not None:
@@ -117,6 +194,23 @@ def hits_vs_flops(entries):
 
 
 def main():
+    """Controlla hookscore.py, hooks.json, sillabe.py e beats.py.
+
+    Primo gruppo: AUC degli hook veri contro quelli scritti male e dei successi
+    contro i flop dello stesso account (con intervallo e confronto con
+    l'originale; sono misure, con un avviso se vanno peggio), preamboli
+    scartati, hook di riferimento sopra 70. Secondo gruppo: i 26 formati di
+    hooks.json, le loro varianti parlate e quanti hook veri vengono
+    riconosciuti. Terzo gruppo: conteggio delle sillabe, numeri in lettere e
+    avvisi di beats.py. Di default usa il gruppo sviluppo; --verifica usa il
+    gruppo tenuto da parte, --tutti tutti gli account.
+
+    Parametri:
+        nessuno (legge sys.argv).
+
+    Restituisce:
+        True se tutti i controlli passano.
+    """
     verifica = "--verifica" in sys.argv[1:]
     tutti = "--tutti" in sys.argv[1:]
     data = load_corpus("hook.json")
@@ -192,6 +286,17 @@ def main():
     order = [(i, re.compile(by_id[i]["match"], re.IGNORECASE)) for i in hooks["classify_order"]]
 
     def classify(text):
+        """Dà il formato di hooks.json a cui corrisponde un hook.
+
+        Prova le regex dei formati nell'ordine di classify_order e si ferma alla
+        prima che riconosce il testo.
+
+        Parametri:
+            text: il testo dell'hook.
+
+        Restituisce:
+            l'id del formato, oppure None se non ne riconosce nessuno.
+        """
         for i, rx in order:
             if rx.search(text):
                 return i

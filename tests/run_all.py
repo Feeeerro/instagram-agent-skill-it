@@ -12,6 +12,17 @@ TESTS = ["test_human.py", "test_hook.py", "test_caption.py", "calibra_durata.py"
 
 
 def main():
+    """Lancia uno dopo l'altro tutti i test e la calibrazione.
+
+    Ogni file gira come programma a parte, con l'uscita in UTF-8. Alla fine
+    stampa "TUTTI I TEST PASSATI" oppure l'elenco di quelli falliti.
+
+    Parametri:
+        nessuno.
+
+    Restituisce:
+        0 se sono passati tutti, 1 se ne è fallito almeno uno.
+    """
     failed = []
     env = dict(os.environ, PYTHONIOENCODING="utf-8")
     for name in TESTS:

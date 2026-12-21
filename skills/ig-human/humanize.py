@@ -47,20 +47,42 @@ UPPER = "A-ZÀ-ÖØ-Þ"
 
 
 def load_lexicon(path=LEX):
+    """Carica il lessico slop.json.
+
+    Il lessico ha cinque parti: "invisible" (caratteri invisibili),
+    "typographic" (tipografia da macchina), "words" e "phrases" (parole e frasi
+    fatte con la loro sostituzione) e "structures" (strutture da segnalare).
+
+    Parametri:
+        path: percorso del file (di default slop.json nella stessa cartella).
+
+    Restituisce:
+        il lessico come dizionario.
+    """
     with open(path, encoding="utf-8") as fh:
         return json.load(fh)
 
 
 def phrase_regex(entry):
-    """Regex per una voce del lessico.
+    r"""Costruisce la regex che trova una voce del lessico nel testo.
 
-    - gli spazi diventano \\s+ (un a capo nel mezzo non salva la frase fatta);
+    - gli spazi diventano \s+ (un a capo nel mezzo non salva la frase fatta);
     - l'apostrofo accetta sia ' sia ’;
-    - il confine di parola \\b si mette solo dove la voce inizia o finisce con
-      una lettera (\"cosa aspetti?\" finisce con un punto di domanda);
+    - il confine di parola \b si mette solo dove la voce inizia o finisce con
+      una lettera ("cosa aspetti?" finisce con un punto di domanda);
     - scope "sentence": cancella dalla voce alla fine della frase, più una
-      secondaria con "se" subito prima ("Se ti è piaciuto, seguimi per...");
-    - scope "clause": cancella dalla voce alla prima virgola, solo se c'è.
+      secondaria con "se" subito prima ("Se ti è piaciuto, seguimi per...") e
+      la congiunzione che la legava alla frase prima ("e non lasciarti...");
+    - scope "clause": cancella dalla voce alla prima virgola, solo se c'è;
+    - voce senza sostituzione: si porta via anche la punteggiatura che la
+      seguiva ("Ciao ragazzi! Oggi..." -> "Oggi...").
+
+    Parametri:
+        entry: una voce del lessico, con "find" (il testo da cercare) e
+            facoltativi "replace" e "scope".
+
+    Restituisce:
+        la regex compilata, che ignora maiuscole e minuscole.
     """
     find = entry["find"]
     body = re.escape(find)
@@ -86,7 +108,15 @@ def phrase_regex(entry):
 
 
 def _cp(spec):
-    """'U+200B' -> 0x200b;  'U+E0000-U+E007F' -> (inizio, fine)."""
+    """Legge un codice Unicode scritto come nel lessico.
+
+    Parametri:
+        spec: un codice singolo ("U+200B") o un intervallo ("U+E0000-U+E007F").
+
+    Restituisce:
+        il numero del carattere, oppure una coppia (inizio, fine) per un
+        intervallo.
+    """
     if "-" in spec:
         a, b = spec.split("-")
         return (int(a[2:], 16), int(b[2:], 16))
@@ -94,10 +124,29 @@ def _cp(spec):
 
 
 def protect_urls(text):
-    """Sostituisce gli URL con segnaposto, così nessun passaggio li riscrive."""
+    """Mette da parte gli URL e le email prima di toccare il testo.
+
+    Li sostituisce con segnaposto numerati, così nessun passaggio può
+    riscriverli (un "fondamentale" dentro un indirizzo web deve restare com'è).
+    restore_urls li rimette al loro posto.
+
+    Parametri:
+        text: il testo.
+
+    Restituisce:
+        una coppia (testo con i segnaposto, lista degli URL tolti nell'ordine).
+    """
     found = []
 
     def stash(m):
+        """Salva un URL trovato e restituisce il suo segnaposto.
+
+        Parametri:
+            m: il match della regex degli URL.
+
+        Restituisce:
+            il segnaposto numerato da mettere al posto dell'URL.
+        """
         found.append(m.group(0))
         return f"\x00URL{len(found) - 1}\x00"
 
@@ -105,13 +154,34 @@ def protect_urls(text):
 
 
 def restore_urls(text, found):
+    """Rimette gli URL al posto dei segnaposto di protect_urls.
+
+    Parametri:
+        text: il testo con i segnaposto.
+        found: la lista degli URL restituita da protect_urls.
+
+    Restituisce:
+        il testo con gli URL originali.
+    """
     for i, url in enumerate(found):
         text = text.replace(f"\x00URL{i}\x00", url)
     return text
 
 
 def pass_invisible(text, lex):
-    """Cancella o trasforma in spazio i caratteri invisibili. Ritorna (testo, trovati)."""
+    """Passaggio 1: toglie i caratteri invisibili.
+
+    Per ogni carattere del lessico "invisible" lo cancella o lo trasforma in
+    spazio, come dice la voce. Poi cancella ogni altro carattere Unicode "di
+    formato", che è invisibile per definizione.
+
+    Parametri:
+        text: il testo.
+        lex: il lessico (chiave "invisible").
+
+    Restituisce:
+        una coppia (testo pulito, lista di cosa è stato trovato e quante volte).
+    """
     hits = []
     for entry in lex["invisible"]:
         cp = _cp(entry["cp"])
@@ -134,6 +204,21 @@ def pass_invisible(text, lex):
 
 
 def pass_typographic(text, lex):
+    """Passaggio 2: riporta la tipografia a quella di una tastiera.
+
+    Trattino lungo -> virgola, trattino medio -> trattino (o virgola se usato
+    come lineetta), virgolette curve -> dritte, puntini -> tre punti, pallino ->
+    trattino, secondo il lessico "typographic". Poi toglie le virgole rimaste
+    davanti ad altra punteggiatura o a fine riga.
+
+    Parametri:
+        text: il testo.
+        lex: il lessico (chiave "typographic").
+
+    Restituisce:
+        una coppia (testo corretto, lista di cosa è stato cambiato e quante
+        volte).
+    """
     hits = []
     for entry in lex["typographic"]:
         ch = entry["from"]
@@ -158,6 +243,18 @@ def pass_typographic(text, lex):
 
 
 def _match_case(src, repl):
+    """Dà alla sostituzione le stesse maiuscole della parola originale.
+
+    Se l'originale era tutto maiuscolo la sostituzione diventa tutta maiuscola;
+    se iniziava con la maiuscola, anche la sostituzione.
+
+    Parametri:
+        src: il testo trovato nella bozza.
+        repl: il testo da mettere al suo posto.
+
+    Restituisce:
+        repl con le maiuscole adattate (vuoto se repl è vuoto).
+    """
     if not repl:
         return repl
     if src.isupper() and len(src) > 1:
@@ -168,12 +265,35 @@ def _match_case(src, repl):
 
 
 def _at_sentence_start(m):
+    """Dice se una voce trovata sta all'inizio di una frase.
+
+    Parametri:
+        m: il match della voce nel testo.
+
+    Restituisce:
+        True se prima ci sono solo spazi oppure un . ! ? o un a capo.
+    """
     before = m.string[:m.start()].rstrip(" \t")
     return not before or before[-1] in ".!?\n"
 
 
 def _replacement(m, entry):
-    """Cosa mettere al posto di una voce trovata."""
+    """Decide cosa mettere al posto di una voce trovata.
+
+    Una frase intera ("sentence") cancellata a inizio frase lascia la
+    sostituzione; cancellata a metà lascia solo la punteggiatura che chiude la
+    frase. Una voce "clause" lascia la sostituzione. Una voce da cancellare
+    senza sostituto non lascia niente a inizio frase, altrimenti lascia la
+    punteggiatura che la seguiva. Le altre voci lasciano la sostituzione con le
+    maiuscole dell'originale.
+
+    Parametri:
+        m: il match della voce nel testo.
+        entry: la voce del lessico.
+
+    Restituisce:
+        il testo da mettere al posto del match.
+    """
     scope = entry.get("scope")
     if scope == "sentence":
         if _at_sentence_start(m):
@@ -189,7 +309,21 @@ def _replacement(m, entry):
 
 
 def pass_lexical(text, lex):
-    """Sostituisce parole e frasi fatte. Prima le più lunghe, così le frasi vincono."""
+    """Passaggio 3: sostituisce le parole e le frasi fatte del lessico.
+
+    Prova le voci dalle più lunghe alle più corte, così una frase intera ha la
+    precedenza sulle parole che contiene. Dopo le sostituzioni ripulisce la
+    punteggiatura rimasta orfana (doppi spazi, righe che iniziano con una
+    virgola, punti doppi) e, se una virgola è finita davanti a un connettivo
+    ("quindi", "però"), la trasforma in un punto.
+
+    Parametri:
+        text: il testo.
+        lex: il lessico (chiavi "phrases" e "words").
+
+    Restituisce:
+        una coppia (testo ripulito, lista delle voci trovate con il conteggio).
+    """
     hits = []
     entries = sorted(lex["phrases"] + lex["words"],
                      key=lambda e: len(e["find"]), reverse=True)
@@ -227,6 +361,22 @@ def pass_lexical(text, lex):
 
 
 def scan_structures(text, lex):
+    """Segnala le strutture tipiche da AI, senza correggerle.
+
+    Usa le regex del lessico "structures" ("non solo X ma anche Y", "Il
+    risultato?", terne, muri di hashtag...) e controlla anche se le frasi sono
+    tutte della stessa lunghezza (variazione sotto 0,35 con almeno 4 frasi).
+    Cambiare la forma di una frase richiede giudizio: per questo si segnala e
+    basta.
+
+    Parametri:
+        text: il testo.
+        lex: il lessico (chiave "structures").
+
+    Restituisce:
+        la lista delle strutture trovate, con id, nome, quante volte e come
+        correggerle.
+    """
     flags = []
     for s in lex["structures"]:
         try:
@@ -253,11 +403,20 @@ def scan_structures(text, lex):
 
 
 def restore_capitals(original, text):
-    """Cancellare un'apertura lascia la parola dopo in minuscolo.
+    """Rimette la maiuscola a inizio frase dopo una cancellazione.
 
-    Si corregge solo per chi le frasi le inizia con la maiuscola: uno stile
-    tutto minuscolo è una scelta, non un difetto, e sovrascriverlo sarebbe
-    proprio il tipo di cosa che questo script deve evitare.
+    Cancellare un'apertura ("Ciao ragazzi! oggi...") lascia la parola dopo in
+    minuscolo. Si corregge solo se chi ha scritto inizia di solito le frasi con
+    la maiuscola: uno stile tutto minuscolo è una scelta, non un difetto, e
+    sovrascriverlo sarebbe proprio il tipo di cosa che questo script deve
+    evitare.
+
+    Parametri:
+        original: la bozza com'era prima di humanize, per capire lo stile.
+        text: il testo già ripulito.
+
+    Restituisce:
+        il testo con le maiuscole a inizio frase, oppure com'era.
     """
     starts = re.findall(rf"(?:^|[.!?]\s+|\n)\s*([{UPPER}{LOWER}])", original)
     if not starts or sum(1 for c in starts if c.isupper()) * 2 < len(starts):
@@ -267,6 +426,20 @@ def restore_capitals(original, text):
 
 
 def humanize(text, lex):
+    """Ripulisce una bozza: la funzione principale dello script.
+
+    Mette da parte gli URL, fa i tre passaggi (caratteri invisibili,
+    tipografia, lessico), rimette le maiuscole a inizio frase e gli URL, poi
+    segnala le strutture rimaste.
+
+    Parametri:
+        text: la bozza.
+        lex: il lessico caricato con load_lexicon.
+
+    Restituisce:
+        una coppia (testo pulito che finisce con un a capo, report con le chiavi
+        invisible, typographic, lexical e structures).
+    """
     raw_for_case = text
     text, urls = protect_urls(text)
     text, inv = pass_invisible(text, lex)
@@ -283,7 +456,29 @@ def humanize(text, lex):
 
 
 def render_report(report, out=sys.stderr):
+    """Stampa cosa ha cambiato humanize, sezione per sezione.
+
+    Il totale delle tracce tolte, poi i caratteri invisibili, la tipografia, le
+    frasi fatte (con la sostituzione e la famiglia) e le strutture da riscrivere
+    a mano; "PULITO" se non c'era niente.
+
+    Parametri:
+        report: il report restituito da humanize.
+        out: dove stampare (di default lo standard error, per non mescolarlo al
+            testo pulito).
+
+    Restituisce:
+        niente.
+    """
     def head(title):
+        """Stampa il titolo di una sezione del report, sottolineato.
+
+        Parametri:
+            title: il titolo.
+
+        Restituisce:
+            niente.
+        """
         print(f"\n{title}\n" + "-" * len(title), file=out)
 
     total = sum(h["count"] for h in report["invisible"]) \
@@ -320,6 +515,19 @@ def render_report(report, out=sys.stderr):
 
 
 def main():
+    """Punto d'ingresso da riga di comando.
+
+    Legge la bozza da un file o dallo standard input, la ripulisce e scrive il
+    testo pulito sullo schermo o, con -o, in un file. Con --report stampa anche
+    cosa è cambiato; con --json emette testo e report in JSON. --lexicon
+    permette di usare un altro lessico.
+
+    Parametri:
+        nessuno (legge sys.argv).
+
+    Restituisce:
+        niente.
+    """
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stderr.reconfigure(encoding="utf-8")

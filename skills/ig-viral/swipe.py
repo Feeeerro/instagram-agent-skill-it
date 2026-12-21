@@ -57,6 +57,16 @@ COLUMN_ALIASES = {"visualizzazioni": "views", "views": "views", "mediana": "medi
 
 
 def load_formulas(path):
+    """Carica i 26 formati di hook da ig-reel/hooks.json.
+
+    Parametri:
+        path: percorso del file hooks.json.
+
+    Restituisce:
+        la lista dei formati nell'ordine di classify_order, ognuno come terna
+        (id, nome, regex di riconoscimento già compilata), oppure None se il
+        file non si trova o non si legge.
+    """
     try:
         d = json.load(open(path, encoding="utf-8"))
     except Exception:
@@ -68,6 +78,19 @@ def load_formulas(path):
 
 
 def classify(hook, formulas):
+    """Dà un nome al formato di un hook.
+
+    Prova le regex dei formati nell'ordine stabilito e si ferma alla prima che
+    riconosce l'hook.
+
+    Parametri:
+        hook: il testo dell'hook.
+        formulas: la lista restituita da load_formulas, oppure None.
+
+    Restituisce:
+        una coppia (id del formato, nome del formato), oppure
+        (None, "non classificato") se nessun formato lo riconosce.
+    """
     if not formulas:
         return None, "non classificato"
     for fid, name, pattern in formulas:
@@ -77,6 +100,21 @@ def classify(hook, formulas):
 
 
 def read_rows(path):
+    """Legge i reel raccolti da un file separato da tabulazioni.
+
+    Accetta i nomi delle colonne in inglese o in italiano (views/visualizzazioni,
+    median/mediana, followers/follower). Se manca l'intestazione assume le
+    colonne account, followers, views, hook. Salta le righe vuote, i commenti
+    (#) e le righe senza visualizzazioni o senza hook; toglie i separatori dai
+    numeri ("41.200" -> 41200).
+
+    Parametri:
+        path: percorso del file, oppure "-" per leggere dallo standard input.
+
+    Restituisce:
+        la lista dei reel come dizionari (views come intero, followers e median
+        come intero o None).
+    """
     raw = sys.stdin.read() if path == "-" else open(path, encoding="utf-8").read()
     lines = [l for l in raw.splitlines() if l.strip() and not l.lstrip().startswith("#")]
     if not lines:
@@ -105,6 +143,24 @@ def read_rows(path):
 
 
 def analyse(rows, formulas):
+    """Ordina i reel per quanto hanno battuto il loro account e li descrive.
+
+    Per ogni reel calcola il multiplo (outlier): visualizzazioni diviso il
+    riferimento dell'account, cioè la mediana se c'è, altrimenti i follower. Poi
+    dà il nome al formato, conta parole e sillabe e, se hookscore.py è
+    disponibile, il punteggio dell'hook. Infine confronta il terzo più alto
+    con il terzo più basso.
+
+    Parametri:
+        rows: la lista dei reel restituita da read_rows (viene arricchita sul
+            posto).
+        formulas: la lista dei formati da load_formulas, oppure None.
+
+    Restituisce:
+        un dizionario con il riferimento usato, il numero di reel e di account,
+        i reel ordinati, i formati più frequenti nel terzo alto e le mediane di
+        punteggio, parole e sillabe nel terzo alto e in quello basso.
+    """
     used_median = any(r.get("median") for r in rows)
     for r in rows:
         base = r.get("median") or r.get("followers") or 0
@@ -123,6 +179,16 @@ def analyse(rows, formulas):
     top, bottom = ranked[:third], ranked[-third:]
 
     def med(items, key):
+        """Mediana di un campo su un gruppo di reel, saltando i valori mancanti.
+
+        Parametri:
+            items: la lista dei reel.
+            key: il nome del campo (per esempio "hook_score").
+
+        Restituisce:
+            la mediana arrotondata a un decimale, oppure None se non c'è nessun
+            valore.
+        """
         vals = [i[key] for i in items if i.get(key) is not None]
         return round(statistics.median(vals), 1) if vals else None
 
@@ -146,6 +212,19 @@ def analyse(rows, formulas):
 
 
 def render(a, out=sys.stdout):
+    """Stampa lo swipe file in forma leggibile.
+
+    Una voce per reel (multiplo, punteggio dell'hook, formato, account,
+    visualizzazioni, hook) e in fondo il riepilogo di cosa funziona nel gruppo,
+    con l'avvertenza che pochi reel sono un indizio, non una prova.
+
+    Parametri:
+        a: il dizionario restituito da analyse.
+        out: dove stampare (di default lo schermo).
+
+    Restituisce:
+        niente.
+    """
     head = (f"SWIPE FILE  ·  {a['n']} reel  ·  {a['accounts']} account  ·  "
             f"riferimento: {a['baseline']}")
     print("\n" + head, file=out)
@@ -179,6 +258,14 @@ def render(a, out=sys.stdout):
 
 
 def to_markdown(a):
+    """Scrive lo swipe file in markdown, da salvare in un file.
+
+    Parametri:
+        a: il dizionario restituito da analyse.
+
+    Restituisce:
+        il testo markdown, una sezione per reel.
+    """
     lines = ["# Swipe file", "",
              f"{a['n']} reel da {a['accounts']} account. "
              f"Ordinati per multiplo sulla {a['baseline']}.", ""]
@@ -192,6 +279,19 @@ def to_markdown(a):
 
 
 def main():
+    """Punto d'ingresso da riga di comando.
+
+    Legge i reel dal file TSV (o dallo standard input), carica i formati,
+    analizza e stampa la classifica, oppure il JSON con --json. Con --out salva
+    anche lo swipe file in markdown nel percorso indicato. --hooks permette di
+    indicare un altro hooks.json.
+
+    Parametri:
+        nessuno (legge sys.argv).
+
+    Restituisce:
+        niente: esce con 2 se non c'è nessuna riga utilizzabile.
+    """
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stdin.reconfigure(encoding="utf-8")

@@ -162,21 +162,64 @@ DEALBREAKERS = [
 
 
 def clamp(n):
+    """Tiene un punteggio tra 0 e 100.
+
+    Parametri:
+        n: il punteggio calcolato, anche fuori scala.
+
+    Restituisce:
+        n riportato nell'intervallo 0-100.
+    """
     return max(0.0, min(100.0, n))
 
 
 def words(text):
     # "2.000" detto è una parola sola, quindi qui è una parola sola.
+    """Divide un testo in parole, numeri e simboli (€, $, %).
+
+    I numeri con il punto delle migliaia ("2.000") restano una parola sola,
+    perché si dicono come una parola sola.
+
+    Parametri:
+        text: il testo dell'hook.
+
+    Restituisce:
+        la lista delle parole, con maiuscole e apostrofi originali.
+    """
     return WORD_RE.findall(re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", text))
 
 
 def _low(w):
+    """Mette una parola in minuscolo e uniforma l'apostrofo tipografico (’ -> ').
+
+    Serve a confrontare le parole dell'hook con i lessici (STAKES, WEAK_OPENERS,
+    IMPERATIVES) senza badare a come sono scritte.
+
+    Parametri:
+        w: la parola.
+
+    Restituisce:
+        la parola normalizzata.
+    """
     return w.lower().replace("’", "'")
 
 
 def check_length(text, schermo=False):
-    """Un hook deve arrivare prima che il pollice si muova: tre-quattro secondi al massimo.
-    schermo=True se l'hook è solo testo a schermo: lì conta anche quante righe occupa."""
+    """Controllo LENGTH: l'hook si dice in tre-quattro secondi?
+
+    Conta le sillabe con sillabe.count. Tra 11 e 26 sillabe (circa 1,8-4,4
+    secondi a 6 sillabe al secondo) vale 100; sotto perde 9 punti per sillaba
+    mancante, sopra 5 per sillaba in più. Se l'hook è solo testo a schermo e
+    supera i 60 caratteri (più di due righe grandi) perde altri 12 punti.
+
+    Parametri:
+        text: il testo dell'hook.
+        schermo: True se l'hook è solo scritto a schermo e non detto a voce.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con parole, sillabe, caratteri
+        e secondi stimati).
+    """
     syl = sillabe.count(text)
     secs = syl / SPS
     chars = len(text.strip())
@@ -195,11 +238,33 @@ def check_length(text, schermo=False):
 
 
 def _spoken(low):
+    """Trova i numeri detti a parole e le parole di soldi.
+
+    Per esempio "trenta", "duemila", "metà", "euro", "sconto": sono concreti
+    quanto una cifra scritta.
+
+    Parametri:
+        low: la lista delle parole dell'hook, già in minuscolo.
+
+    Restituisce:
+        la lista delle parole trovate.
+    """
     return [w for w in low if SPOKEN_NUMBER_RE.fullmatch(w) or w in MONEY_WORDS]
 
 
 def check_specificity(text):
-    """Una cosa concreta batte tre astratte."""
+    """Controllo SPECIFICITY: l'hook contiene qualcosa di concreto?
+
+    Conta gli elementi verificabili: cifre (con o senza unità, come "3 giorni" o
+    "15 €"), nomi propri, numeri detti a parole, parole di soldi, giorni e mesi.
+    Nessun elemento vale 15; ogni elemento aggiunge 30 punti a partire da 45.
+
+    Parametri:
+        text: il testo dell'hook.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con gli elementi trovati).
+    """
     nums = [n.strip() for n in NUMBER_RE.findall(text) if n.strip()]
     propers = set(PROPER_RE.findall(text))
     low = [_low(w) for w in words(text)]
@@ -214,7 +279,19 @@ def check_specificity(text):
 
 
 def check_stakes(text):
-    """Tensione, costo, negazione. Qualcosa che chi guarda potrebbe perdere."""
+    """Controllo STAKES: c'è qualcosa in gioco per chi guarda?
+
+    Cerca le parole di tensione del lessico STAKES (errore, perso, costa,
+    senza, mai...), un prezzo scritto in cifre, e una negazione o una domanda
+    rivolta a chi guarda ("non ti vergogni...?"). Nessun segnale vale 20, uno
+    70, due o più 100.
+
+    Parametri:
+        text: il testo dell'hook.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con i segnali trovati).
+    """
     w = [_low(x).strip("'") for x in words(text)]
     markers = sorted({x for x in w if x in STAKES})
     if re.search(r"€\s?\d|\d\s?(?:€|euro\b)", text, re.IGNORECASE):
@@ -230,7 +307,19 @@ def check_stakes(text):
 
 
 def check_frontload(text):
-    """La parola interessante non può stare in nona posizione."""
+    """Controllo FRONTLOAD: la parola interessante arriva subito?
+
+    Cerca la posizione della prima "parola chiave" (una parola di tensione, un
+    numero, una parola di soldi o un nome proprio): entro la quarta parola vale
+    100, entro la settima 70, dopo 40, se manca 30. Toglie 30 punti se l'hook apre
+    con una parola debole del lessico WEAK_OPENERS ("allora", "oggi", "ciao"...).
+
+    Parametri:
+        text: il testo dell'hook.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione con la posizione trovata).
+    """
     w = words(text)
     if not w:
         return 0.0, "vuoto"
@@ -265,7 +354,18 @@ def check_frontload(text):
 
 
 def check_address(text):
-    """Rivolto a una persona, o sospeso per aria."""
+    """Controllo ADDRESS: l'hook parla a qualcuno?
+
+    Vale 100 se si rivolge a chi guarda (tu, voi, verbi in seconda persona),
+    90 se apre con un imperativo ("Prova", "Smetti", "Non fare"), 70 se è in
+    prima persona, 35 se è tutto in terza persona.
+
+    Parametri:
+        text: il testo dell'hook.
+
+    Restituisce:
+        una coppia (punteggio 0-100, spiegazione).
+    """
     w = [_low(x) for x in words(text)]
     if YOU_RE.search(text):
         return 100.0, "parla a chi guarda"
@@ -281,6 +381,24 @@ CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
 
 
 def run(text, schermo=False):
+    """Valuta un hook su tutte e cinque le proprietà e dà il verdetto.
+
+    Il punteggio finale è 0,6 x la media dei cinque controlli + 0,4 x il più
+    basso, meno 15 punti per ogni bloccante (saluti e preamboli, "non
+    scorrere", hashtag, emoji). Un saluto o un preambolo ("Ciao ragazzi", "Oggi
+    vi parlo di", "In questo video") porta il punteggio a 25 al massimo e il
+    verdetto a SCARTA. Altrimenti il verdetto è FORTE (almeno 70, nessun
+    controllo sotto 55, nessun bloccante), OK (almeno 50) o DEBOLE.
+
+    Parametri:
+        text: il testo dell'hook.
+        schermo: True se l'hook è solo scritto a schermo (vedi check_length).
+
+    Restituisce:
+        una quaterna (risultati dei cinque controlli come dizionario nome ->
+        (punteggio, spiegazione), punteggio finale, verdetto, lista dei
+        messaggi dei bloccanti).
+    """
     results = {
         "LENGTH": check_length(text, schermo),
         "SPECIFICITY": check_specificity(text),
@@ -304,11 +422,37 @@ def run(text, schermo=False):
 
 
 def bar(score, width=24):
+    """Disegna una barra di testo proporzionale a un punteggio.
+
+    Parametri:
+        score: il punteggio 0-100.
+        width: quanti caratteri è lunga la barra piena (di default 24).
+
+    Restituisce:
+        una stringa di "#" (parte piena) e "." (parte vuota).
+    """
     filled = round(score / 100 * width)
     return "#" * filled + "." * (width - filled)
 
 
 def render_one(text, results, overall, verdict, flags, out=sys.stdout):
+    """Stampa la scheda completa di un solo hook.
+
+    Una riga per controllo con barra, punteggio e spiegazione; poi il punteggio
+    finale, il verdetto, i bloccanti e, se l'hook non è FORTE, la proprietà più
+    debole da sistemare.
+
+    Parametri:
+        text: il testo dell'hook.
+        results: i risultati dei cinque controlli (dal primo valore di run).
+        overall: il punteggio finale.
+        verdict: il verdetto (FORTE, OK, DEBOLE, SCARTA).
+        flags: i messaggi dei bloccanti.
+        out: dove stampare (di default lo schermo).
+
+    Restituisce:
+        niente.
+    """
     print("\nPUNTEGGIO HOOK", file=out)
     print("=" * 62, file=out)
     print(f"  \"{text.strip()}\"\n", file=out)
@@ -327,6 +471,20 @@ def render_one(text, results, overall, verdict, flags, out=sys.stdout):
 
 
 def render_table(rows, out=sys.stdout):
+    """Stampa la classifica di più hook, dal punteggio più alto.
+
+    Per ogni hook: punteggio, verdetto, testo (accorciato oltre 62 caratteri),
+    proprietà più debole e bloccanti. In fondo ricorda che il punteggio trova gli
+    errori evidenti ma non prevede le visualizzazioni.
+
+    Parametri:
+        rows: la lista degli hook già valutati e ordinati (dizionari con hook,
+            score, verdict, weakest, checks, flags).
+        out: dove stampare (di default lo schermo).
+
+    Restituisce:
+        niente.
+    """
     print("\nCLASSIFICA HOOK\n" + "=" * 78, file=out)
     for i, r in enumerate(rows, 1):
         mark = "->" if i == 1 else "  "
@@ -341,6 +499,19 @@ def render_table(rows, out=sys.stdout):
 
 
 def main():
+    """Punto d'ingresso da riga di comando.
+
+    Legge gli hook da --hook (uno solo), da un file o dallo standard input (uno
+    per riga), li valuta con run e stampa la scheda (un hook), la classifica
+    (più hook) o il JSON (--json). Con --schermo li valuta come testo a schermo.
+
+    Parametri:
+        nessuno (legge sys.argv).
+
+    Restituisce:
+        niente: esce con 0 se il migliore arriva a 70, con 1 se no, con 2 se non
+        c'è niente da valutare.
+    """
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stdin.reconfigure(encoding="utf-8")

@@ -62,20 +62,63 @@ ABSTRACT_RUN = 3         # battute di fila senza niente di verificabile.
 
 
 def words(text):
+    """Divide un testo in parole, per contarle.
+
+    I numeri con il punto delle migliaia ("2.000") restano una parola sola,
+    perché si dicono come una parola sola.
+
+    Parametri:
+        text: il testo da dividere.
+
+    Restituisce:
+        la lista delle parole.
+    """
     return WORD_RE.findall(re.sub(r"(?<=\d)[.,](?=\d{3}\b)", "", text))
 
 
 def seconds(text, sps):
+    """Stima quanti secondi servono per dire un testo ad alta voce.
+
+    Conta le sillabe con sillabe.count e le divide per la velocità di lettura.
+
+    Parametri:
+        text: il testo da dire.
+        sps: velocità in sillabe al secondo (di default 6,0).
+
+    Restituisce:
+        i secondi stimati, con decimali.
+    """
     return sillabe.count(text) / sps
 
 
 def tc(secs):
+    """Scrive un tempo in secondi come timecode da montaggio.
+
+    Parametri:
+        secs: i secondi dall'inizio del video.
+
+    Restituisce:
+        una stringa minuti:secondi con un decimale, per esempio 75.3 -> "1:15.3".
+    """
     m, s = divmod(secs, 60)
     return f"{int(m)}:{s:04.1f}"
 
 
 def split_beats(raw, sps):
-    """Una riga è una battuta, a meno che non sia troppo lunga per esserlo."""
+    """Divide lo script in battute, cioè i pezzi da girare uno alla volta.
+
+    Ogni riga dello script è una battuta. Se una riga è troppo lunga per esserlo
+    (più di 1,5 volte MAX_BEAT secondi), la spezza a fine frase in pezzi da non
+    più di MAX_BEAT secondi, così i tempi della scaletta hanno senso. Le righe
+    vuote si saltano.
+
+    Parametri:
+        raw: lo script intero, una battuta per riga.
+        sps: velocità in sillabe al secondo, per stimare la durata delle righe.
+
+    Restituisce:
+        la lista delle battute, nell'ordine dello script.
+    """
     beats = []
     for line in [l.strip() for l in raw.splitlines()]:
         if not line:
@@ -99,6 +142,26 @@ def split_beats(raw, sps):
 
 
 def analyse(raw, sps=DEFAULT_SPS, target=None):
+    """Costruisce la scaletta con i tempi e i consigli per lo script.
+
+    Per ogni battuta calcola inizio, durata, parole, sillabe ed elementi concreti
+    (numeri, nomi, prezzi, giorni). Poi etichetta le posizioni importanti (HOOK,
+    META', CTA) e scrive le note: hook oltre i 3 secondi, battute oltre i 4
+    secondi, tre battute di fila senza niente di concreto, assenza di "loop"
+    (l'ultima battuta che riprende una parola dell'hook) e distanza dalla durata
+    obiettivo.
+
+    Parametri:
+        raw: lo script intero, una battuta per riga.
+        sps: velocità in sillabe al secondo (di default DEFAULT_SPS, 6,0).
+        target: durata desiderata del video in secondi, oppure None per non
+            controllarla.
+
+    Restituisce:
+        un dizionario con sps, target, total_seconds, total_words,
+        total_syllables, beats (una voce per battuta) e notes (i consigli),
+        oppure None se lo script è vuoto.
+    """
     beats = split_beats(raw, sps)
     if not beats:
         return None
@@ -165,6 +228,17 @@ def analyse(raw, sps=DEFAULT_SPS, target=None):
     # In italiano la stessa parola cambia desinenza (appuntamenti/appuntamento):
     # si confrontano le radici, cioè le prime lettere senza la vocale finale.
     def stem(w):
+        """Riduce una parola alla sua radice, per confrontare hook e chiusura.
+
+        In italiano la stessa parola cambia desinenza (appuntamento/appuntamenti):
+        per le parole oltre le 5 lettere toglie le ultime due, tenendone almeno 4.
+
+        Parametri:
+            w: la parola, già in minuscolo.
+
+        Restituisce:
+            la radice.
+        """
         return w[:max(4, len(w) - 2)] if len(w) > 5 else w
     first = {stem(w.lower()): w for w in words(rows[0]["text"]) if w.lower() not in STOPWORDS}
     last = {stem(w.lower()) for w in words(rows[-1]["text"]) if w.lower() not in STOPWORDS}
@@ -199,6 +273,18 @@ def analyse(raw, sps=DEFAULT_SPS, target=None):
 
 
 def render(a, out=sys.stdout):
+    """Stampa la scaletta in forma leggibile.
+
+    Una riga per battuta con timecode, durata, etichetta e testo; sotto ogni
+    battuta i suoi avvisi; in fondo le note.
+
+    Parametri:
+        a: il dizionario restituito da analyse.
+        out: dove stampare (di default lo schermo).
+
+    Restituisce:
+        niente.
+    """
     head = (f"SCALETTA  ·  {a['total_words']} parole, {a['total_syllables']} sillabe  ·  "
             f"~{a['total_seconds']:.1f}s a {a['sps']:g} sillabe/s"
             + (f"  ·  obiettivo {a['target']:.0f}s" if a["target"] else ""))
@@ -216,6 +302,19 @@ def render(a, out=sys.stdout):
 
 
 def main():
+    """Punto d'ingresso da riga di comando.
+
+    Legge lo script da un file o dallo standard input e, a seconda delle opzioni:
+    con --calibra calcola la velocità di lettura di chi ha cronometrato lo script;
+    con --json stampa l'analisi in JSON; altrimenti stampa la scaletta.
+    Opzioni: --sps (sillabe al secondo), --target (durata obiettivo).
+
+    Parametri:
+        nessuno (legge sys.argv).
+
+    Restituisce:
+        niente: esce con codice 0, oppure 2 se lo script è vuoto.
+    """
     if hasattr(sys.stdout, "reconfigure"):
         sys.stdout.reconfigure(encoding="utf-8")
         sys.stdin.reconfigure(encoding="utf-8")
