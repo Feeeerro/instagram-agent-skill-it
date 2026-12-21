@@ -13,7 +13,7 @@
     {
       "id": 1,
       "name": "Confessione del costo",
-      "name_en": "Confessione del costo",
+      "name_en": "Cost Confession",
       "template": "{Cifra precisa}: tanto mi è costato {un errore}.",
       "example": "Ho perso 600 euro a ottobre per gli appuntamenti saltati.",
       "on_screen": "600 € PERSI IN UN MESE",
@@ -24,7 +24,7 @@
     {
       "id": 2,
       "name": "Comando negativo",
-      "name_en": "Comando negativo",
+      "name_en": "Negative Command",
       "template": "Smetti di {abitudine comune}. Fai {alternativa}.",
       "example": "Smetti di lavarti i capelli tutti i giorni. Due volte a settimana bastano.",
       "on_screen": "SMETTI DI LAVARLI OGNI GIORNO",
@@ -35,7 +35,7 @@
     {
       "id": 3,
       "name": "Nessuno te lo dice",
-      "name_en": "Nessuno te lo dice",
+      "name_en": "Nobody Tells You",
       "template": "Nessuno te lo dice, ma {verità scomoda sulla cosa che vuoi}.",
       "example": "Nessun barbiere te lo dice: la sfumatura va rifatta ogni tre settimane.",
       "on_screen": "LA SFUMATURA DURA 3 SETTIMANE",
@@ -46,7 +46,7 @@
     {
       "id": 4,
       "name": "La sostituzione",
-      "name_en": "La sostituzione",
+      "name_en": "The Replacement",
       "template": "{Questa cosa da poco} ha preso il posto di {cosa costosa}.",
       "example": "Una lavagna da 30 euro ha sostituito i menù stampati che rifacevo ogni mese a 200.",
       "on_screen": "DA 200 € A 30 €",
@@ -57,7 +57,7 @@
     {
       "id": 5,
       "name": "Il tempo che crolla",
-      "name_en": "Il tempo che crolla",
+      "name_en": "Time Collapse",
       "template": "Prima ci mettevo {tanto}. Adesso ci metto {poco}.",
       "example": "Una piega mi prendeva un'ora. Adesso ci metto 25 minuti, e tiene di più.",
       "on_screen": "1 ORA -> 25 MINUTI",
@@ -68,7 +68,7 @@
     {
       "id": 6,
       "name": "La ricevuta",
-      "name_en": "La ricevuta",
+      "name_en": "The Receipt",
       "template": "Ho {fatto cosa} per {N giorni}. Ecco i numeri veri.",
       "example": "Per 30 giorni ho chiesto una recensione a ogni cliente. Ecco quante ne sono arrivate.",
       "on_screen": "30 GIORNI. NUMERI VERI.",
@@ -79,7 +79,7 @@
     {
       "id": 7,
       "name": "Sbagliato, non per colpa tua",
-      "name_en": "Sbagliato, non per colpa tua",
+      "name_en": "Wrong Way, Right Way",
       "template": "Stai sbagliando {cosa}, e non è colpa tua. {La correzione}.",
       "example": "Ti asciughi i capelli nel verso sbagliato, e non è colpa tua. Il phon va dall'alto verso il basso.",
       "on_screen": "IL PHON VA AL CONTRARIO",
@@ -90,7 +90,7 @@
     {
       "id": 8,
       "name": "Da dentro",
-      "name_en": "Da dentro",
+      "name_en": "Insider Leak",
       "template": "Ho passato {N anni} {dentro quel mondo}. Ecco cosa non dicevamo mai.",
       "example": "Ho lavorato otto anni in un salone di catena. Ecco cosa ci dicevano di non dire ai clienti.",
       "on_screen": "8 ANNI IN UNA CATENA",
@@ -101,7 +101,7 @@
     {
       "id": 9,
       "name": "Rubalo",
-      "name_en": "Rubalo",
+      "name_en": "The Steal",
       "template": "Copiati questo {strumento}. Ci ho messo {tempo} a farlo giusto.",
       "example": "Copiati il messaggio che mando a chi salta l'appuntamento. Ci ho messo due anni a trovare le parole.",
       "on_screen": "COPIATI QUESTO MESSAGGIO",
@@ -112,7 +112,7 @@
     {
       "id": 10,
       "name": "Se ti succede, guarda",
-      "name_en": "Se ti succede, guarda",
+      "name_en": "If This, Then Watch",
       "template": "Se {situazione precisa}, questi {secondi} la risolvono.",
       "example": "Se la barba ti prude dopo tre giorni, i prossimi 30 secondi sono per te.",
       "on_screen": "LA BARBA TI PRUDE?",
@@ -123,7 +123,7 @@
     {
       "id": 11,
       "name": "Elenco con il preferito",
-      "name_en": "Elenco con il preferito",
+      "name_en": "Numbered With A Favourite",
       "template": "{N} {cose} che {risultato}. La {k} è quella che non fa nessuno.",
       "example": "Tre cose che fanno durare la piega una settimana. La terza non la fa nessuno.",
       "on_screen": "3 TRUCCHI. IL TERZO E' QUELLO.",
@@ -134,7 +134,7 @@
     {
       "id": 12,
       "name": "L'obiezione",
-      "name_en": "L'obiezione",
+      "name_en": "The Objection",
       "template": "\"{Obiezione detta davvero}.\" Va bene. Ecco la versione che funziona lo stesso.",
       "example": "\"Da voi costa troppo.\" Va bene, allora ti faccio vedere cosa paghi.",
       "on_screen": "\"COSTA TROPPO\"",
@@ -145,7 +145,7 @@
     {
       "id": 13,
       "name": "Prima e dopo, a schermo",
-      "name_en": "Prima e dopo, a schermo",
+      "name_en": "Before And After, On Screen",
       "template": "{Mostra com'era}. {Mostra com'è}. {Una frase sulla leva}.",
       "example": "Così è entrato Luca. Così è uscito. Ho cambiato solo la riga di lato.",
       "on_screen": "ENTRATO / USCITO",
@@ -156,7 +156,7 @@
     {
       "id": 14,
       "name": "La chiamata",
-      "name_en": "La chiamata",
+      "name_en": "The Callout",
       "template": "{Gruppo preciso}, questo è per voi.",
       "example": "Uomini con la stempiatura: questo è il taglio che state evitando da anni.",
       "on_screen": "STEMPIATURA? GUARDA QUI",
@@ -167,7 +167,7 @@
     {
       "id": 15,
       "name": "I flop",
-      "name_en": "I flop",
+      "name_en": "The Flop Record",
       "template": "I miei primi {N} {tentativi} non hanno funzionato. Ecco cosa è cambiato al {N+1}.",
       "example": "I primi 40 reel del negozio facevano 200 visualizzazioni. Il quarantunesimo ne ha fatte 30.000.",
       "on_screen": "40 FLOP, POI QUESTO",
@@ -178,7 +178,7 @@
     {
       "id": 16,
       "name": "La domanda vera",
-      "name_en": "La domanda vera",
+      "name_en": "The Verbatim Question",
       "template": "\"{Domanda esattamente come te l'hanno fatta}\" Me lo chiedete ogni settimana.",
       "example": "\"Ogni quanto devo spuntare la barba?\" Me lo chiedete tre volte a settimana.",
       "on_screen": "ME LO CHIEDETE SEMPRE",
@@ -189,7 +189,7 @@
     {
       "id": 17,
       "name": "Testa a testa",
-      "name_en": "Testa a testa",
+      "name_en": "Head To Head",
       "template": "{A} o {B}? Li ho provati tutti e due per {tempo}.",
       "example": "Cera o pasta? Le ho usate un mese ciascuna e non c'è partita.",
       "on_screen": "CERA vs PASTA",
@@ -200,7 +200,7 @@
     {
       "id": 18,
       "name": "Dimostrazione a freddo",
-      "name_en": "Dimostrazione a freddo",
+      "name_en": "Cold Open Demo",
       "template": "{Parti a metà dell'azione.} Guarda cosa succede.",
       "example": "Guarda cosa succede quando passo la macchinetta contropelo su una barba di dieci giorni.",
       "on_screen": "GUARDA",
@@ -211,7 +211,7 @@
     {
       "id": 19,
       "name": "La scadenza",
-      "name_en": "La scadenza",
+      "name_en": "The Deadline",
       "template": "{Cosa} cambia {data}. Fai {azione} prima.",
       "example": "Da lunedì 3 il listino cambia. Chi prenota entro domenica paga il prezzo di adesso.",
       "on_screen": "PREZZI NUOVI DA LUNEDI'",
@@ -222,7 +222,7 @@
     {
       "id": 20,
       "name": "Il permesso",
-      "name_en": "Il permesso",
+      "name_en": "Permission",
       "template": "Non ti serve {la cosa che tutti dicono che serve}.",
       "example": "Non ti serve lo shampoo da 30 euro. Ti serve sciacquarlo bene.",
       "on_screen": "NON TI SERVE LO SHAMPOO CARO",
@@ -233,7 +233,7 @@
     {
       "id": 21,
       "name": "Inizio a metà frase",
-      "name_en": "Inizio a metà frase",
+      "name_en": "Mid-Sentence Start",
       "template": "...e lì {la svolta}.",
       "example": "...e lì mi fa: \"Me li tagli come l'anno scorso, ma diversi.\"",
       "on_screen": "\"COME L'ANNO SCORSO, MA DIVERSI\"",
@@ -244,7 +244,7 @@
     {
       "id": 22,
       "name": "Il ribaltamento",
-      "name_en": "Il ribaltamento",
+      "name_en": "Contrarian Flip",
       "template": "{Detto famoso, al contrario.}",
       "example": "Il cliente non ha sempre ragione. Sulla sfumatura, quasi mai.",
       "on_screen": "IL CLIENTE NON HA SEMPRE RAGIONE",
@@ -255,7 +255,7 @@
     {
       "id": 23,
       "name": "La statistica",
-      "name_en": "La statistica",
+      "name_en": "The Statistic",
       "template": "{N}% di {gruppo} {fatto sorprendente}.",
       "example": "Su 100 clienti di ottobre, 62 hanno prenotato da Instagram. Li ho contati uno per uno.",
       "on_screen": "62 SU 100 DA INSTAGRAM",
@@ -266,7 +266,7 @@
     {
       "id": 24,
       "name": "La presentazione",
-      "name_en": "La presentazione",
+      "name_en": "The Reveal",
       "template": "Questo è il nuovo {cosa}.",
       "example": "Questa è la poltrona nuova, e risolve l'unica cosa che odiavo di quella vecchia.",
       "on_screen": "LA POLTRONA NUOVA",
@@ -277,7 +277,7 @@
     {
       "id": 25,
       "name": "Il risultato di un altro",
-      "name_en": "Il risultato di un altro",
+      "name_en": "Someone Else's Result",
       "template": "C'è un {persona} che {risultato} in {tempo}.",
       "example": "C'è una pizzeria a Pescara che ha riempito i lunedì con una story sola.",
       "on_screen": "LUNEDI' PIENI CON 1 STORY",
@@ -288,7 +288,7 @@
     {
       "id": 26,
       "name": "Il superlativo",
-      "name_en": "Il superlativo",
+      "name_en": "The Superlative",
       "template": "Il modo più {veloce} per {cosa} è {risposta}.",
       "example": "Il modo più veloce per riempire il martedì è scrivere ai clienti del sabato.",
       "on_screen": "IL MODO PIU' VELOCE",
